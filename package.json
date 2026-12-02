@@ -1,0 +1,12 @@
+{
+  "name": "kooyafratelo",
+  "private": true,
+  "description": "KooyaFratelo Library — numbered website sections and a CLI to assemble client sites",
+  "bin": {
+    "koya": "./bin/koya.mjs"
+  },
+  "scripts": {
+    "koya": "node bin/koya.mjs",
+    "list": "node bin/koya.mjs list"
+  }
+}

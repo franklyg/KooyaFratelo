@@ -1,0 +1,7 @@
+Name: Acme
+Style: STY-03
+Nav: NAV-01
+Footer: FTR-01
+Home: HER-03, FEA-01, SOC-03, CTA-01
+About: CON-01, TEM-02
+Contact: FRM-01

@@ -38,6 +38,7 @@
 
   const PAGES = [
     { id: "index", file: "index.html", label: "Catalog", prefix: "ALL", group: "Library" },
+    { id: "builder", file: "pages/00-builder.html", label: "Build a site", prefix: "ZIP", group: "Library" },
     { id: "nav", file: "pages/01-navigation.html", label: "Navigation", prefix: "NAV", count: 10, group: "Structure" },
     { id: "heroes", file: "pages/02-heroes.html", label: "Heroes", prefix: "HER", count: 12, group: "Structure" },
     { id: "features", file: "pages/03-features.html", label: "Features", prefix: "FEA", count: 10, group: "Content" },
@@ -53,7 +54,8 @@
     { id: "shop", file: "pages/12-shop.html", label: "Commerce", prefix: "SHP", count: 8, group: "Showcase" },
     { id: "footers", file: "pages/13-footers.html", label: "Footers", prefix: "FTR", count: 8, group: "Structure" },
     { id: "utility", file: "pages/14-utility.html", label: "Utility", prefix: "UTL", count: 12, group: "System" },
-    { id: "icons", file: "pages/15-icons.html", label: "Icon library", prefix: "ICO", count: 131, group: "System" }
+    { id: "icons", file: "pages/15-icons.html", label: "Icon library", prefix: "ICO", count: 131, group: "System" },
+    { id: "email", file: "pages/17-email.html", label: "Email templates", prefix: "EML", count: 8, group: "Campaigns" }
   ];
 
   const SECTIONS = [
@@ -194,7 +196,15 @@
     ["UTL-09", "Breadcrumbs", "utility"],
     ["UTL-10", "Skeleton loading", "utility"],
     ["UTL-11", "Cookie preferences", "utility"],
-    ["UTL-12", "Age / access overlay", "utility"]
+    ["UTL-12", "Age / access overlay", "utility"],
+    ["EML-01", "Welcome", "email"],
+    ["EML-02", "Newsletter", "email"],
+    ["EML-03", "Promotional", "email"],
+    ["EML-04", "Abandoned cart", "email"],
+    ["EML-05", "Order confirmation", "email"],
+    ["EML-06", "Product announcement", "email"],
+    ["EML-07", "Re-engagement", "email"],
+    ["EML-08", "Plain transactional", "email"]
   ].map(function (row) {
     return { code: row[0], name: row[1], page: row[2] };
   });
@@ -257,7 +267,8 @@
       '<input type="search" placeholder="Search NAV-01, STY-03, footer…" aria-label="Search sections"></form>' +
       '<div class="lib-actions">' +
       '<button class="btn btn--sm btn--ghost" data-copy-page>Copy page codes</button>' +
-      '<a class="btn btn--sm" href="' + prefix + 'pages/15-icons.html">Icons</a>' +
+      '<a class="btn btn--sm btn--ghost" href="' + prefix + 'pages/15-icons.html">Icons</a>' +
+      '<a class="btn btn--sm" href="' + prefix + 'pages/00-builder.html">Build</a>' +
       "</div></div>" +
       '<div class="lib-styles">' +
       STYLES.map(function (s) {
@@ -349,14 +360,14 @@
 
   function bindSpecs() {
     document.querySelectorAll(".spec").forEach(function (spec) {
-      var btn = spec.querySelector(".spec-copy");
       var code = spec.getAttribute("id") || spec.querySelector(".spec-code").textContent.trim();
       var name = spec.querySelector(".spec-name") ? spec.querySelector(".spec-name").textContent.trim() : "";
-      if (btn) {
+      spec.querySelectorAll(".spec-copy").forEach(function (btn) {
+        if (btn.hasAttribute("data-copy-email")) return;
         btn.addEventListener("click", function () {
           copyText(code + " — " + name);
         });
-      }
+      });
     });
   }
 
@@ -456,7 +467,7 @@
       grid.innerHTML = PAGES.filter(function (p) { return p.id !== "index"; }).map(function (p) {
         return (
           '<a class="page-card" href="' + hrefFor(p) + '" data-animate style="--d:.04s">' +
-          '<div><div class="prefix">' + p.prefix + " · " + p.count + "</div>" +
+          '<div><div class="prefix">' + p.prefix + (p.count ? " · " + p.count : "") + "</div>" +
           "<h3 class=\"h3\" style=\"margin-top:8px\">" + p.label + "</h3></div>" +
           '<span class="tiny row">Open ' + koyaIcon("arrow-right") + "</span></a>"
         );
@@ -491,11 +502,13 @@
     if (brief) {
       brief.textContent =
         "Build 4 pages for a wellness studio using the KooyaFratelo Library.\n" +
-        "Style: STY-01 Default (or STY-02 Minimalist, STY-03 Rounded, STY-04 Straight, STY-05 Playful)\n" +
-        "Home: NAV-01, SLD-01, SOC-01, FEA-01, CON-06, SLD-03, CTA-01, FTR-01\n" +
-        "About: NAV-01, CON-01, CON-08, TEM-02, CON-05, FTR-01\n" +
-        "Pricing: NAV-01, HER-12, PRC-02, PRC-06, CTA-03, FTR-01\n" +
-        "Contact: NAV-01, FRM-01, SOC-06, FTR-04";
+        "Style: STY-03 Rounded\n" +
+        "Nav: NAV-01\n" +
+        "Footer: FTR-01\n" +
+        "Home: SLD-01, SOC-01, FEA-01, CON-06, SLD-03, CTA-01\n" +
+        "About: CON-01, CON-08, TEM-02, CON-05\n" +
+        "Pricing: HER-12, PRC-02, PRC-06, CTA-03\n" +
+        "Contact: FRM-01, SOC-06";
     }
   }
 

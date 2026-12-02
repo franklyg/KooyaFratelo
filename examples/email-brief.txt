@@ -1,0 +1,6 @@
+Name: Acme
+Type: email
+Platform: klaviyo
+Welcome: EML-01
+Newsletter: EML-02
+Promo: EML-03

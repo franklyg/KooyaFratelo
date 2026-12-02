@@ -1,13 +1,20 @@
 # KooyaFratelo Library
 
-A Figma-style HTML / CSS / JS catalog of numbered website sections. Brief an LLM with codes instead of vibes.
+A Figma-style HTML / CSS / JS catalog of numbered website sections, plus email templates. Brief with codes instead of vibes.
 
 ```
-Build 4 pages using NAV-01, SLD-01, FEA-01, SOC-03, PRC-02, CTA-01, FTR-01.
-Style: STY-03 Rounded.
+Name: Acme
+Style: STY-03
+Nav: NAV-01
+Footer: FTR-01
+Home: HER-03, FEA-01, SOC-03, CTA-01
+About: CON-01, TEM-02
+Contact: FRM-01
 ```
 
-Section codes stay the same across looks. Style codes:
+**Nav and footer are global.** Do not repeat them on every page.
+
+Style codes stay the same across looks:
 
 | Code | Style |
 |---|---|
@@ -16,6 +23,58 @@ Section codes stay the same across looks. Style codes:
 | STY-03 | Rounded |
 | STY-04 | Straight |
 | STY-05 | Playful |
+
+## Build without a terminal
+
+Open **Build a site** in the library (`pages/00-builder.html`).
+
+1. Upload a `.txt` brief (or paste / load the sample)
+2. Confirm **Website** or **Email**
+3. For email, pick **Klaviyo** or **Mailchimp**
+4. Download a zip
+
+Same brief format as the CLI. Built for people who should not have to open a terminal.
+
+## Build from the terminal
+
+Website:
+
+```bash
+node bin/koya.mjs build --out ../acme-site --name "Acme" --style STY-03 \
+  --nav NAV-01 --footer FTR-01 \
+  --page "Home:HER-03,FEA-01,SOC-03,CTA-01" \
+  --page "About:CON-01,TEM-02" \
+  --page "Contact:FRM-01"
+```
+
+Or a brief file (`examples/site-brief.txt`):
+
+```bash
+node bin/koya.mjs build --out ../acme-site --brief examples/site-brief.txt
+```
+
+Email pack (`examples/email-brief.txt`):
+
+```bash
+node bin/koya.mjs email --out ../acme-emails --platform klaviyo --brief examples/email-brief.txt
+node bin/koya.mjs email --out ../acme-emails --platform mailchimp --brief examples/email-brief.txt
+```
+
+```bash
+node bin/koya.mjs list      # every section code
+node bin/koya.mjs styles    # STY-01 … STY-05
+```
+
+If an older brief still lists NAV/FTR on each page, the builder lifts them into global nav/footer and does not duplicate them.
+
+## Email templates
+
+`EML-01` … `EML-08` are 600px, table-based, inline-CSS emails. Copy from a spec bar as **Klaviyo** or **Mailchimp**, or export a pack from Build / the CLI.
+
+Paste into:
+
+- **Klaviyo** — Emails → Templates → Create → Code your own
+- **Mailchimp** — Campaigns → Email → Code your own
 
 ## Local
 
@@ -34,15 +93,8 @@ This is a static site. `vercel.json` is already in the repo.
 3. Leave the root directory as `.`
 4. Deploy
 
-Or from the CLI:
-
 ```bash
 npx vercel
-```
-
-Production:
-
-```bash
 npx vercel --prod
 ```
 
@@ -50,7 +102,7 @@ npx vercel --prod
 
 | Prefix | Family |
 |---|---|
-| NAV | Navigation |
+| NAV | Navigation (global) |
 | HER | Heroes |
 | SLD | Sliders (Swiper) |
 | FEA | Features |
@@ -63,7 +115,8 @@ npx vercel --prod
 | TEM | Team |
 | BLG | Blog |
 | SHP | Commerce |
-| FTR | Footers |
+| FTR | Footers (global) |
 | UTL | Utility |
 | ICO | Icons |
+| EML | Email templates |
 | STY | Visual styles |

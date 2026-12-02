@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build · KooyaFratelo Library</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="builder" data-root="pages">
+  <header class="lib-bar" id="lib-bar"></header>
+  <div class="lib-body">
+    <aside class="lib-side" id="lib-side"></aside>
+    <main class="lib-main">
+      <header class="lib-intro" data-animate>
+        <p class="lib-kicker">No terminal required</p>
+        <h1>Upload a brief. Download a site.</h1>
+        <p class="lede">For anyone who would rather not touch the command line. Drop a .txt file, confirm whether it is a website or an email, and download a zip. The terminal CLI still works if you prefer it.</p>
+      </header>
+
+      <div class="builder-choice" data-kind-choice>
+        <button type="button" class="is-on" data-kind="site">
+          <p class="eyebrow">Website</p>
+          <h2 class="h3" style="margin-top:8px">HTML / CSS / JS project</h2>
+          <p class="tiny" style="margin-top:8px">Nav and footer are global. Pages only list the middle sections.</p>
+        </button>
+        <button type="button" data-kind="email">
+          <p class="eyebrow">Email</p>
+          <h2 class="h3" style="margin-top:8px">Klaviyo or Mailchimp</h2>
+          <p class="tiny" style="margin-top:8px">We ask which platform before the download, then paste-ready HTML.</p>
+        </button>
+      </div>
+
+      <label class="builder-drop" data-drop>
+        <input type="file" accept=".txt,text/plain" data-file />
+        <p class="h3">Drop a .txt brief here</p>
+        <p class="tiny" style="margin-top:8px">or click to choose a file. You can also paste below.</p>
+      </label>
+
+      <div class="grid-2" style="margin:22px 0;align-items:start">
+        <label class="field">
+          <span>Brief</span>
+          <textarea class="textarea" data-brief rows="16"></textarea>
+        </label>
+        <div class="stack">
+          <label class="field">
+            <span>Name</span>
+            <input class="input" data-name placeholder="Acme" />
+          </label>
+          <label class="field">
+            <span>Style</span>
+            <select class="select" data-style>
+              <option value="STY-01">STY-01 Default</option>
+              <option value="STY-02">STY-02 Minimalist</option>
+              <option value="STY-03" selected>STY-03 Rounded</option>
+              <option value="STY-04">STY-04 Straight</option>
+              <option value="STY-05">STY-05 Playful</option>
+            </select>
+          </label>
+          <label class="field" data-site-only>
+            <span>Global nav</span>
+            <select class="select" data-nav>
+              <option value="">None</option>
+              <option value="NAV-01" selected>NAV-01 Sticky logo + links + CTA</option>
+              <option value="NAV-02">NAV-02 Transparent overlay</option>
+              <option value="NAV-03">NAV-03 Centered logo</option>
+              <option value="NAV-04">NAV-04 Mega menu</option>
+              <option value="NAV-05">NAV-05 Sidebar</option>
+              <option value="NAV-06">NAV-06 Hamburger</option>
+              <option value="NAV-07">NAV-07 Utility bar</option>
+              <option value="NAV-08">NAV-08 Underline tabs</option>
+              <option value="NAV-09">NAV-09 Search-forward</option>
+              <option value="NAV-10">NAV-10 Breadcrumb</option>
+            </select>
+          </label>
+          <label class="field" data-site-only>
+            <span>Global footer</span>
+            <select class="select" data-footer>
+              <option value="">None</option>
+              <option value="FTR-01" selected>FTR-01 Mega four-column</option>
+              <option value="FTR-02">FTR-02 Minimal centered</option>
+              <option value="FTR-03">FTR-03 Split brand + links</option>
+              <option value="FTR-04">FTR-04 Newsletter</option>
+              <option value="FTR-05">FTR-05 Dense sitemap</option>
+              <option value="FTR-06">FTR-06 Legal slim</option>
+              <option value="FTR-07">FTR-07 App + social</option>
+              <option value="FTR-08">FTR-08 Stacked studio</option>
+            </select>
+          </label>
+          <p class="tiny">Nav and footer apply to every page. Do not repeat them in the page lists.</p>
+        </div>
+      </div>
+
+      <pre class="builder-preview" data-preview></pre>
+
+      <div class="row wrap" style="margin-top:22px">
+        <button class="btn" type="button" data-download>Download zip</button>
+        <button class="btn btn--ghost" type="button" data-sample-site>Load website sample</button>
+        <button class="btn btn--ghost" type="button" data-sample-email>Load email sample</button>
+      </div>
+      <p class="tiny" style="margin-top:12px">Prefer the command line? Same brief works with <code>node bin/koya.mjs build</code> or <code>node bin/koya.mjs email</code>.</p>
+
+      <div class="builder-modal" data-modal hidden>
+        <div class="card stack">
+          <p class="eyebrow">Before we download</p>
+          <h2 class="h3">Which email platform?</h2>
+          <p class="muted">Merge tags differ. Pick one and we write HTML that pastes into that editor.</p>
+          <button class="btn" type="button" data-pick="klaviyo">Klaviyo</button>
+          <button class="btn btn--ghost" type="button" data-pick="mailchimp">Mailchimp</button>
+          <button class="btn btn--ghost" type="button" data-cancel>Cancel</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../js/icons.js?v=2"></script>
+  <script src="../js/app.js?v=3"></script>
+  <script type="module" src="../js/builder.mjs"></script>
+</body>
+</html>
