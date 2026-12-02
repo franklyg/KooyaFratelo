@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ETX-01 · Email · KooyaFratelo Library</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="etx" data-library="email" data-root="pages">
+  <header class="lib-bar" id="lib-bar"></header>
+  <div class="lib-body">
+    <aside class="lib-side" id="lib-side"></aside>
+    <main class="lib-main">
+      <header class="lib-intro" data-animate>
+        <p class="lib-kicker">ETX-01 — ETX-04</p>
+        <h1>Transactional</h1>
+        <p class="lede">Order, shipping, password, account. Pair with EHR-08 and EFT-05 for a quiet notice.</p>
+      </header>
+      <article class="spec" id="ETX-01" data-preheader="Order KF-1842 is confirmed.">
+        <header class="spec-bar"><span class="spec-code">ETX-01</span><span class="spec-name">Order lines</span><button class="spec-copy" type="button">Copy</button><button class="spec-copy" type="button" data-copy-email="klaviyo">Klaviyo</button><button class="spec-copy" type="button" data-copy-email="mailchimp">Mailchimp</button></header>
+        <div class="spec-canvas email-frame">
+          <table role="presentation" class="wrapper" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;">
+            <tr><td class="px" style="padding:8px 32px 12px;font-family:Georgia,serif;font-size:22px;color:#161513;">Order KF-1842</td></tr>
+            <tr><td class="px" style="padding:8px 32px;font-family:Arial,sans-serif;font-size:14px;border-top:1px solid #dcd6c8;">Wool throw × 1<span style="float:right;">$172.00</span></td></tr>
+            <tr><td class="px" style="padding:8px 32px;font-family:Arial,sans-serif;font-size:14px;">Oak tray × 1<span style="float:right;">$64.00</span></td></tr>
+            <tr><td class="px" style="padding:8px 32px 20px;font-family:Arial,sans-serif;font-size:15px;border-top:1px solid #dcd6c8;"><strong>Total $236.00</strong></td></tr>
+          </table>
+        </div>
+      </article>
+
+      <article class="spec" id="ETX-02">
+        <header class="spec-bar"><span class="spec-code">ETX-02</span><span class="spec-name">Shipping notice</span><button class="spec-copy" type="button">Copy</button><button class="spec-copy" type="button" data-copy-email="klaviyo">Klaviyo</button><button class="spec-copy" type="button" data-copy-email="mailchimp">Mailchimp</button></header>
+        <div class="spec-canvas email-frame">
+          <table role="presentation" class="wrapper" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;">
+            <tr><td class="px" style="padding:8px 32px 8px;font-family:Georgia,serif;font-size:26px;color:#161513;">On the way.</td></tr>
+            <tr><td class="px" style="padding:0 32px 20px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#3d3a35;">Tracking 9400 1234 5678. Two to four days, depending on the weather.</td></tr>
+          </table>
+        </div>
+      </article>
+
+      <article class="spec" id="ETX-03" data-preheader="A short note from the studio.">
+        <header class="spec-bar"><span class="spec-code">ETX-03</span><span class="spec-name">Password / security</span><button class="spec-copy" type="button">Copy</button><button class="spec-copy" type="button" data-copy-email="klaviyo">Klaviyo</button><button class="spec-copy" type="button" data-copy-email="mailchimp">Mailchimp</button></header>
+        <div class="spec-canvas email-frame">
+          <table role="presentation" class="wrapper" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;">
+            <tr><td class="px" style="padding:8px 32px 20px;font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#3d3a35;">Your password was changed. If this was not you, reply to this email and we will lock the account.</td></tr>
+          </table>
+        </div>
+      </article>
+
+      <article class="spec" id="ETX-04">
+        <header class="spec-bar"><span class="spec-code">ETX-04</span><span class="spec-name">Account update</span><button class="spec-copy" type="button">Copy</button><button class="spec-copy" type="button" data-copy-email="klaviyo">Klaviyo</button><button class="spec-copy" type="button" data-copy-email="mailchimp">Mailchimp</button></header>
+        <div class="spec-canvas email-frame">
+          <table role="presentation" class="wrapper" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;">
+            <tr><td class="px" style="padding:8px 32px 20px;font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#3d3a35;">We updated your studio hours in the account. Nothing else moved.</td></tr>
+          </table>
+        </div>
+      </article>
+
+    </main>
+  </div>
+  <script src="../js/icons.js?v=2"></script>
+  <script src="../js/app.js?v=7"></script>
+  <script type="module" src="../js/email-page.mjs"></script>
+</body>
+</html>

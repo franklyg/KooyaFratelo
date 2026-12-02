@@ -37,25 +37,35 @@
   applyStyle(styleFromQueryOrStore(), false);
 
   const PAGES = [
-    { id: "index", file: "index.html", label: "Catalog", prefix: "ALL", group: "Library" },
-    { id: "builder", file: "pages/00-builder.html", label: "Build a site", prefix: "ZIP", group: "Library" },
-    { id: "nav", file: "pages/01-navigation.html", label: "Navigation", prefix: "NAV", count: 10, group: "Structure" },
-    { id: "heroes", file: "pages/02-heroes.html", label: "Heroes", prefix: "HER", count: 12, group: "Structure" },
-    { id: "features", file: "pages/03-features.html", label: "Features", prefix: "FEA", count: 10, group: "Content" },
-    { id: "content", file: "pages/04-content.html", label: "Content & about", prefix: "CON", count: 10, group: "Content" },
-    { id: "social", file: "pages/05-social-proof.html", label: "Social proof", prefix: "SOC", count: 10, group: "Content" },
-    { id: "pricing", file: "pages/06-pricing.html", label: "Pricing & FAQ", prefix: "PRC", count: 8, group: "Convert" },
-    { id: "cta", file: "pages/07-cta.html", label: "Calls to action", prefix: "CTA", count: 8, group: "Convert" },
-    { id: "forms", file: "pages/08-forms.html", label: "Forms & auth", prefix: "FRM", count: 10, group: "Convert" },
-    { id: "sliders", file: "pages/16-sliders.html", label: "Sliders", prefix: "SLD", count: 10, group: "Showcase" },
-    { id: "media", file: "pages/09-media.html", label: "Media & gallery", prefix: "MED", count: 8, group: "Showcase" },
-    { id: "team", file: "pages/10-team.html", label: "Team", prefix: "TEM", count: 6, group: "Showcase" },
-    { id: "blog", file: "pages/11-blog.html", label: "Blog & editorial", prefix: "BLG", count: 8, group: "Showcase" },
-    { id: "shop", file: "pages/12-shop.html", label: "Commerce", prefix: "SHP", count: 8, group: "Showcase" },
-    { id: "footers", file: "pages/13-footers.html", label: "Footers", prefix: "FTR", count: 8, group: "Structure" },
-    { id: "utility", file: "pages/14-utility.html", label: "Utility", prefix: "UTL", count: 12, group: "System" },
-    { id: "icons", file: "pages/15-icons.html", label: "Icon library", prefix: "ICO", count: 131, group: "System" },
-    { id: "email", file: "pages/17-email.html", label: "Email templates", prefix: "EML", count: 8, group: "Campaigns" }
+    { id: "index", file: "index.html", label: "Catalog", prefix: "ALL", group: "Library", library: "web" },
+    { id: "builder", file: "pages/00-builder.html", label: "Build a site", prefix: "ZIP", group: "Library", library: "web" },
+    { id: "nav", file: "pages/01-navigation.html", label: "Navigation", prefix: "NAV", count: 10, group: "Structure", library: "web" },
+    { id: "heroes", file: "pages/02-heroes.html", label: "Heroes", prefix: "HER", count: 12, group: "Structure", library: "web" },
+    { id: "features", file: "pages/03-features.html", label: "Features", prefix: "FEA", count: 10, group: "Content", library: "web" },
+    { id: "content", file: "pages/04-content.html", label: "Content & about", prefix: "CON", count: 10, group: "Content", library: "web" },
+    { id: "social", file: "pages/05-social-proof.html", label: "Social proof", prefix: "SOC", count: 10, group: "Content", library: "web" },
+    { id: "pricing", file: "pages/06-pricing.html", label: "Pricing & FAQ", prefix: "PRC", count: 8, group: "Convert", library: "web" },
+    { id: "cta", file: "pages/07-cta.html", label: "Calls to action", prefix: "CTA", count: 8, group: "Convert", library: "web" },
+    { id: "forms", file: "pages/08-forms.html", label: "Forms & auth", prefix: "FRM", count: 10, group: "Convert", library: "web" },
+    { id: "sliders", file: "pages/16-sliders.html", label: "Sliders", prefix: "SLD", count: 10, group: "Showcase", library: "web" },
+    { id: "media", file: "pages/09-media.html", label: "Media & gallery", prefix: "MED", count: 8, group: "Showcase", library: "web" },
+    { id: "team", file: "pages/10-team.html", label: "Team", prefix: "TEM", count: 6, group: "Showcase", library: "web" },
+    { id: "blog", file: "pages/11-blog.html", label: "Blog & editorial", prefix: "BLG", count: 8, group: "Showcase", library: "web" },
+    { id: "shop", file: "pages/12-shop.html", label: "Commerce", prefix: "SHP", count: 8, group: "Showcase", library: "web" },
+    { id: "footers", file: "pages/13-footers.html", label: "Footers", prefix: "FTR", count: 8, group: "Structure", library: "web" },
+    { id: "utility", file: "pages/14-utility.html", label: "Utility", prefix: "UTL", count: 12, group: "System", library: "web" },
+    { id: "icons", file: "pages/15-icons.html", label: "Icon library", prefix: "ICO", count: 131, group: "System", library: "web" },
+    { id: "email-index", file: "email.html", label: "Catalog", prefix: "ALL", group: "Library", library: "email" },
+    { id: "email-builder", file: "pages/18-email-builder.html", label: "Build emails", prefix: "ZIP", group: "Library", library: "email" },
+    { id: "ehd", file: "pages/20-email-headers.html", label: "Headers", prefix: "EHD", count: 6, group: "Structure", library: "email" },
+    { id: "ehr", file: "pages/21-email-heroes.html", label: "Heroes", prefix: "EHR", count: 8, group: "Structure", library: "email" },
+    { id: "ecn", file: "pages/22-email-content.html", label: "Content", prefix: "ECN", count: 6, group: "Content", library: "email" },
+    { id: "epr", file: "pages/23-email-products.html", label: "Products", prefix: "EPR", count: 6, group: "Content", library: "email" },
+    { id: "eso", file: "pages/24-email-social.html", label: "Social proof", prefix: "ESO", count: 4, group: "Content", library: "email" },
+    { id: "ect", file: "pages/25-email-cta.html", label: "Calls to action", prefix: "ECT", count: 6, group: "Convert", library: "email" },
+    { id: "eft", file: "pages/26-email-footers.html", label: "Footers", prefix: "EFT", count: 6, group: "Structure", library: "email" },
+    { id: "etx", file: "pages/27-email-transactional.html", label: "Transactional", prefix: "ETX", count: 4, group: "Convert", library: "email" },
+    { id: "eml", file: "pages/17-email.html", label: "Assembled emails", prefix: "EML", count: 8, group: "Templates", library: "email" }
   ];
 
   const SECTIONS = [
@@ -197,14 +207,60 @@
     ["UTL-10", "Skeleton loading", "utility"],
     ["UTL-11", "Cookie preferences", "utility"],
     ["UTL-12", "Age / access overlay", "utility"],
-    ["EML-01", "Welcome", "email"],
-    ["EML-02", "Newsletter", "email"],
-    ["EML-03", "Promotional", "email"],
-    ["EML-04", "Abandoned cart", "email"],
-    ["EML-05", "Order confirmation", "email"],
-    ["EML-06", "Product announcement", "email"],
-    ["EML-07", "Re-engagement", "email"],
-    ["EML-08", "Plain transactional", "email"]
+    ["EHD-01", "Dark logo + view in browser", "ehd"],
+    ["EHD-02", "Centered wordmark", "ehd"],
+    ["EHD-03", "Logo + shop link", "ehd"],
+    ["EHD-04", "Preheader strip", "ehd"],
+    ["EHD-05", "Issue / date", "ehd"],
+    ["EHD-06", "Minimal wordmark only", "ehd"],
+    ["EHR-01", "Typographic welcome", "ehr"],
+    ["EHR-02", "Full-bleed color + copy", "ehr"],
+    ["EHR-03", "Centered promo", "ehr"],
+    ["EHR-04", "Split image and copy", "ehr"],
+    ["EHR-05", "Dark immersive", "ehr"],
+    ["EHR-06", "Product on a field", "ehr"],
+    ["EHR-07", "Editorial magazine", "ehr"],
+    ["EHR-08", "Plain greeting", "ehr"],
+    ["ECN-01", "Two paragraphs", "ecn"],
+    ["ECN-02", "Three numbered notes", "ecn"],
+    ["ECN-03", "Pull quote", "ecn"],
+    ["ECN-04", "Two article teasers", "ecn"],
+    ["ECN-05", "Captioned color field", "ecn"],
+    ["ECN-06", "Kicker + rule", "ecn"],
+    ["EPR-01", "Single product", "epr"],
+    ["EPR-02", "Two-up products", "epr"],
+    ["EPR-03", "Three-up products", "epr"],
+    ["EPR-04", "Cart rows", "epr"],
+    ["EPR-05", "Collection band", "epr"],
+    ["EPR-06", "Price + stacked CTA", "epr"],
+    ["ESO-01", "Single testimonial", "eso"],
+    ["ESO-02", "Three short quotes", "eso"],
+    ["ESO-03", "Review score bar", "eso"],
+    ["ESO-04", "Press names", "eso"],
+    ["ECT-01", "Single pill button", "ect"],
+    ["ECT-02", "Centered button + note", "ect"],
+    ["ECT-03", "Two buttons", "ect"],
+    ["ECT-04", "Dark CTA band", "ect"],
+    ["ECT-05", "Text link", "ect"],
+    ["ECT-06", "App stores", "ect"],
+    ["EFT-01", "Dark legal", "eft"],
+    ["EFT-02", "Centered unsubscribe", "eft"],
+    ["EFT-03", "Social + address", "eft"],
+    ["EFT-04", "Light legal band", "eft"],
+    ["EFT-05", "Slim one-liner", "eft"],
+    ["EFT-06", "Brand + links", "eft"],
+    ["ETX-01", "Order lines", "etx"],
+    ["ETX-02", "Shipping notice", "etx"],
+    ["ETX-03", "Password / security", "etx"],
+    ["ETX-04", "Account update", "etx"],
+    ["EML-01", "Welcome", "eml"],
+    ["EML-02", "Newsletter", "eml"],
+    ["EML-03", "Promotional", "eml"],
+    ["EML-04", "Abandoned cart", "eml"],
+    ["EML-05", "Order confirmation", "eml"],
+    ["EML-06", "Product announcement", "eml"],
+    ["EML-07", "Re-engagement", "eml"],
+    ["EML-08", "Plain transactional", "eml"]
   ].map(function (row) {
     return { code: row[0], name: row[1], page: row[2] };
   });
@@ -213,6 +269,24 @@
 
   const inPages = document.body.getAttribute("data-root") === "pages";
   const prefix = inPages ? "../" : "";
+
+  function currentLibrary() {
+    var fromBody = document.body.getAttribute("data-library");
+    if (fromBody) return fromBody;
+    var page = PAGES.find(function (p) { return p.id === (document.body.getAttribute("data-page") || "index"); });
+    return (page && page.library) || "web";
+  }
+
+  function libraryPages() {
+    var lib = currentLibrary();
+    return PAGES.filter(function (p) { return p.library === lib; });
+  }
+
+  function librarySections() {
+    var ids = {};
+    libraryPages().forEach(function (p) { ids[p.id] = true; });
+    return SECTIONS.filter(function (s) { return ids[s.page]; });
+  }
 
   function hrefFor(page) {
     if (page.id === "index") return prefix + "index.html";
@@ -257,24 +331,34 @@
     var bar = document.getElementById("lib-bar");
     var side = document.getElementById("lib-side");
     if (!bar || !side) return;
+    var lib = currentLibrary();
+    var home = lib === "email" ? prefix + "email.html" : prefix + "index.html";
+    var build = lib === "email" ? prefix + "pages/18-email-builder.html" : prefix + "pages/00-builder.html";
+    var searchPh = lib === "email" ? "Search EHD-01, EHR-03, footer…" : "Search NAV-01, STY-03, footer…";
 
     bar.innerHTML =
       '<div class="lib-bar-row">' +
       '<div class="lib-brand"><button class="btn btn--sm btn--ghost menu-btn" data-menu aria-label="Menu">' +
       koyaIcon("menu") + "</button>" +
-      '<a href="' + prefix + 'index.html" class="row"><span class="lib-mark">K</span><span>KooyaFratelo Library</span></a></div>' +
+      '<a href="' + home + '" class="row"><span class="lib-mark">K</span><span>KooyaFratelo</span></a></div>' +
+      '<nav class="lib-mode" aria-label="Library">' +
+      '<a class="' + (lib === "web" ? "is-on" : "") + '" href="' + prefix + 'index.html">Web</a>' +
+      '<a class="' + (lib === "email" ? "is-on" : "") + '" href="' + prefix + 'email.html">Email</a>' +
+      "</nav>" +
       '<form class="lib-search" data-lib-search><span>' + koyaIcon("search") + '</span>' +
-      '<input type="search" placeholder="Search NAV-01, STY-03, footer…" aria-label="Search sections"></form>' +
+      '<input type="search" placeholder="' + searchPh + '" aria-label="Search sections"></form>' +
       '<div class="lib-actions">' +
       '<button class="btn btn--sm btn--ghost" data-copy-page>Copy page codes</button>' +
-      '<a class="btn btn--sm btn--ghost" href="' + prefix + 'pages/15-icons.html">Icons</a>' +
-      '<a class="btn btn--sm" href="' + prefix + 'pages/00-builder.html">Build</a>' +
+      (lib === "web" ? '<a class="btn btn--sm btn--ghost" href="' + prefix + 'pages/15-icons.html">Icons</a>' : "") +
+      '<a class="btn btn--sm" href="' + build + '">Build</a>' +
       "</div></div>" +
-      '<div class="lib-styles">' +
-      STYLES.map(function (s) {
-        return '<button type="button" class="style-chip" data-set-style="' + s.id + '"><code>' + s.code + "</code> " + s.name + "</button>";
-      }).join("") +
-      "</div>" +
+      (lib === "web"
+        ? '<div class="lib-styles">' +
+          STYLES.map(function (s) {
+            return '<button type="button" class="style-chip" data-set-style="' + s.id + '"><code>' + s.code + "</code> " + s.name + "</button>";
+          }).join("") +
+          "</div>"
+        : "") +
       '<div class="lib-progress" id="lib-progress"></div>';
 
     applyStyle(document.documentElement.getAttribute("data-style") || "default", false);
@@ -285,12 +369,13 @@
       });
     });
 
+    var scoped = libraryPages();
     var groups = [];
-    PAGES.forEach(function (p) {
+    scoped.forEach(function (p) {
       if (groups.indexOf(p.group) === -1) groups.push(p.group);
     });
     side.innerHTML = groups.map(function (g) {
-      var links = PAGES.filter(function (p) { return p.group === g; }).map(function (p) {
+      var links = scoped.filter(function (p) { return p.group === g; }).map(function (p) {
         var active = p.id === current ? " is-active" : "";
         var count = p.count ? '<span class="count">' + p.count + "</span>" : "";
         return '<a class="' + active.trim() + '" href="' + hrefFor(p) + '"><span>' + p.label + "</span>" + count + "</a>";
@@ -312,10 +397,11 @@
           return n.textContent.trim();
         });
         if (!codes.length) {
-          copyText(SECTIONS.map(function (s) { return s.code + " — " + s.name; }).join("\n"), "Copied full inventory");
+          var all = librarySections().map(function (s) { return s.code; });
+          copyText(all.join("\n"), "Copied " + all.length + " codes");
           return;
         }
-        copyText(activeStyle().code + ". " + codes.join(", "), "Copied " + codes.length + " codes + " + activeStyle().code);
+        copyText(codes.join(", "), "Copied " + codes.length + " codes");
       });
     }
 
@@ -340,7 +426,7 @@
       toast("Style " + styleHit.code);
       return;
     }
-    var hit = SECTIONS.find(function (s) {
+    var hit = librarySections().concat(SECTIONS).find(function (s) {
       return s.code.toLowerCase() === q || s.code.toLowerCase().replace("-", "") === q.replace("-", "");
     });
     if (hit) {
@@ -348,24 +434,23 @@
       location.href = hrefFor(page) + "#" + hit.code;
       return;
     }
-    var pageHit = PAGES.find(function (p) {
+    var pageHit = libraryPages().concat(PAGES).find(function (p) {
       return p.label.toLowerCase().indexOf(q) !== -1 || p.prefix.toLowerCase() === q;
     });
     if (pageHit) {
       location.href = hrefFor(pageHit);
       return;
     }
-    location.href = prefix + "index.html?q=" + encodeURIComponent(q);
+    location.href = (currentLibrary() === "email" ? prefix + "email.html" : prefix + "index.html") + "?q=" + encodeURIComponent(q);
   }
 
   function bindSpecs() {
     document.querySelectorAll(".spec").forEach(function (spec) {
       var code = spec.getAttribute("id") || spec.querySelector(".spec-code").textContent.trim();
-      var name = spec.querySelector(".spec-name") ? spec.querySelector(".spec-name").textContent.trim() : "";
       spec.querySelectorAll(".spec-copy").forEach(function (btn) {
         if (btn.hasAttribute("data-copy-email")) return;
         btn.addEventListener("click", function () {
-          copyText(code + " — " + name);
+          copyText(code, "Copied " + code);
         });
       });
     });
@@ -464,7 +549,9 @@
   function renderCatalog() {
     var grid = document.getElementById("page-cards");
     if (grid) {
-      grid.innerHTML = PAGES.filter(function (p) { return p.id !== "index"; }).map(function (p) {
+      grid.innerHTML = libraryPages().filter(function (p) {
+        return p.id !== "index" && p.id !== "email-index";
+      }).map(function (p) {
         return (
           '<a class="page-card" href="' + hrefFor(p) + '" data-animate style="--d:.04s">' +
           '<div><div class="prefix">' + p.prefix + (p.count ? " · " + p.count : "") + "</div>" +
@@ -477,7 +564,7 @@
     var table = document.getElementById("inventory");
     if (table) {
       var q = new URLSearchParams(location.search).get("q") || "";
-      var rows = SECTIONS.filter(function (s) {
+      var rows = librarySections().filter(function (s) {
         if (!q) return true;
         var blob = (s.code + " " + s.name + " " + s.page).toLowerCase();
         return blob.indexOf(q.toLowerCase()) !== -1;
@@ -500,15 +587,22 @@
 
     var brief = document.getElementById("sample-brief");
     if (brief) {
-      brief.textContent =
-        "Build 4 pages for a wellness studio using the KooyaFratelo Library.\n" +
-        "Style: STY-03 Rounded\n" +
-        "Nav: NAV-01\n" +
-        "Footer: FTR-01\n" +
-        "Home: SLD-01, SOC-01, FEA-01, CON-06, SLD-03, CTA-01\n" +
-        "About: CON-01, CON-08, TEM-02, CON-05\n" +
-        "Pricing: HER-12, PRC-02, PRC-06, CTA-03\n" +
-        "Contact: FRM-01, SOC-06";
+      brief.textContent = currentLibrary() === "email"
+        ? "Build 3 emails using the KooyaFratelo Email library.\n" +
+          "Header: EHD-01\n" +
+          "Footer: EFT-01\n" +
+          "Welcome: EHR-01, ECN-01, ECT-01\n" +
+          "Promo: EHR-03, EPR-02, ECT-02\n" +
+          "Cart: EHR-08, EPR-04, ECT-01\n" +
+          "Or use an assembled template: Welcome: EML-01"
+        : "Build 4 pages for a wellness studio using the KooyaFratelo Web library.\n" +
+          "Style: STY-03 Rounded\n" +
+          "Nav: NAV-01\n" +
+          "Footer: FTR-01\n" +
+          "Home: SLD-01, SOC-01, FEA-01, CON-06, SLD-03, CTA-01\n" +
+          "About: CON-01, CON-08, TEM-02, CON-05\n" +
+          "Pricing: HER-12, PRC-02, PRC-06, CTA-03\n" +
+          "Contact: FRM-01, SOC-06";
     }
   }
 
@@ -666,7 +760,16 @@
     if (n) n.textContent = Object.keys(window.KOYA_ICONS).length + " icons";
   }
 
+  function warnFileProtocol() {
+    if (location.protocol !== "file:") return;
+    var bar = document.createElement("div");
+    bar.className = "file-warn";
+    bar.innerHTML = "<strong>Open this through the local server.</strong> Preview, copy, and zip need http://127.0.0.1:4173 — run <code>npm start</code> or <code>python3 -m http.server 4173</code>, then use that URL instead of this file.";
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    warnFileProtocol();
     if (window.koyaInjectIcons) koyaInjectIcons();
     renderShell();
     renderCatalog();

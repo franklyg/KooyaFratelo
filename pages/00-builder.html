@@ -3,32 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Build · KooyaFratelo Library</title>
+  <title>Build a site · KooyaFratelo</title>
   <link rel="stylesheet" href="../css/app.css" />
 </head>
-<body data-page="builder" data-root="pages">
+<body data-page="builder" data-library="web" data-builder="site" data-root="pages">
   <header class="lib-bar" id="lib-bar"></header>
   <div class="lib-body">
     <aside class="lib-side" id="lib-side"></aside>
     <main class="lib-main">
       <header class="lib-intro" data-animate>
-        <p class="lib-kicker">No terminal required</p>
-        <h1>Upload a brief. Download a site.</h1>
-        <p class="lede">For anyone who would rather not touch the command line. Drop a .txt file, confirm whether it is a website or an email, and download a zip. The terminal CLI still works if you prefer it.</p>
+        <p class="lib-kicker">Web · sites only</p>
+        <h1>Combine sections. Preview. Download a site.</h1>
+        <p class="lede">This page builds websites. Nav and footer are global. Pages in the brief only list the middle sections.</p>
       </header>
 
-      <div class="builder-choice" data-kind-choice>
-        <button type="button" class="is-on" data-kind="site">
-          <p class="eyebrow">Website</p>
-          <h2 class="h3" style="margin-top:8px">HTML / CSS / JS project</h2>
-          <p class="tiny" style="margin-top:8px">Nav and footer are global. Pages only list the middle sections.</p>
-        </button>
-        <button type="button" data-kind="email">
-          <p class="eyebrow">Email</p>
-          <h2 class="h3" style="margin-top:8px">Klaviyo or Mailchimp</h2>
-          <p class="tiny" style="margin-top:8px">We ask which platform before the download, then paste-ready HTML.</p>
-        </button>
+      <div class="brief-guide" data-animate>
+        <div class="brief-head" style="margin-bottom:10px">
+          <h2 class="h3">Example brief</h2>
+          <button class="btn btn--sm btn--ghost" type="button" data-load>Use this example</button>
+        </div>
+        <ol>
+          <li><strong>Globals</strong> — name, style, nav, and footer live in the dropdowns. Not in the brief.</li>
+          <li><strong>Pages only</strong> — one line each: <code>Home: HER-03, FEA-01, SOC-03, CTA-01</code></li>
+          <li>Preview the site, then download the zip.</li>
+        </ol>
+        <pre class="brief">Home: HER-03, FEA-01, SOC-03, CTA-01
+About: CON-01, TEM-02
+Contact: FRM-01</pre>
       </div>
+
+      <div class="brief-head">
+        <h2 class="h3">Add pages</h2>
+        <span class="tiny">Click to add a line to the brief</span>
+      </div>
+      <div class="example-pages" data-examples></div>
 
       <label class="builder-drop" data-drop>
         <input type="file" accept=".txt,text/plain" data-file />
@@ -36,15 +44,15 @@
         <p class="tiny" style="margin-top:8px">or click to choose a file. You can also paste below.</p>
       </label>
 
-      <div class="grid-2" style="margin:22px 0;align-items:start">
+      <div class="grid-2 builder-layout" style="margin:22px 0;align-items:start">
         <label class="field">
-          <span>Brief</span>
-          <textarea class="textarea" data-brief rows="16"></textarea>
+          <span>Pages</span>
+          <textarea class="textarea" data-brief rows="16" placeholder="Home: HER-03, FEA-01, SOC-03, CTA-01"></textarea>
         </label>
         <div class="stack">
           <label class="field">
             <span>Name</span>
-            <input class="input" data-name placeholder="Acme" />
+            <input class="input" data-name placeholder="Acme" value="Acme" />
           </label>
           <label class="field">
             <span>Style</span>
@@ -56,7 +64,7 @@
               <option value="STY-05">STY-05 Playful</option>
             </select>
           </label>
-          <label class="field" data-site-only>
+          <label class="field">
             <span>Global nav</span>
             <select class="select" data-nav>
               <option value="">None</option>
@@ -72,7 +80,7 @@
               <option value="NAV-10">NAV-10 Breadcrumb</option>
             </select>
           </label>
-          <label class="field" data-site-only>
+          <label class="field">
             <span>Global footer</span>
             <select class="select" data-footer>
               <option value="">None</option>
@@ -90,29 +98,24 @@
         </div>
       </div>
 
-      <pre class="builder-preview" data-preview></pre>
-
-      <div class="row wrap" style="margin-top:22px">
-        <button class="btn" type="button" data-download>Download zip</button>
-        <button class="btn btn--ghost" type="button" data-sample-site>Load website sample</button>
-        <button class="btn btn--ghost" type="button" data-sample-email>Load email sample</button>
-      </div>
-      <p class="tiny" style="margin-top:12px">Prefer the command line? Same brief works with <code>node bin/koya.mjs build</code> or <code>node bin/koya.mjs email</code>.</p>
-
-      <div class="builder-modal" data-modal hidden>
-        <div class="card stack">
-          <p class="eyebrow">Before we download</p>
-          <h2 class="h3">Which email platform?</h2>
-          <p class="muted">Merge tags differ. Pick one and we write HTML that pastes into that editor.</p>
-          <button class="btn" type="button" data-pick="klaviyo">Klaviyo</button>
-          <button class="btn btn--ghost" type="button" data-pick="mailchimp">Mailchimp</button>
-          <button class="btn btn--ghost" type="button" data-cancel>Cancel</button>
+      <div class="brief-head">
+        <h2 class="h3">Preview</h2>
+        <div class="row wrap">
+          <span class="tiny" data-preview-status></span>
+          <button class="btn btn--sm btn--ghost" type="button" data-refresh-preview>Refresh preview</button>
         </div>
       </div>
+      <div class="preview-tabs" data-preview-tabs></div>
+      <iframe class="preview-frame" data-preview-frame title="Site preview" sandbox="allow-same-origin allow-scripts"></iframe>
+
+      <div class="row wrap" style="margin-top:22px">
+        <button class="btn" type="button" data-download>Download site zip</button>
+      </div>
+      <p class="tiny" style="margin-top:12px">CLI: <code>node bin/koya.mjs build --brief examples/site-brief.txt --out ../acme-site</code></p>
     </main>
   </div>
   <script src="../js/icons.js?v=2"></script>
-  <script src="../js/app.js?v=3"></script>
-  <script type="module" src="../js/builder.mjs"></script>
+  <script src="../js/app.js?v=7"></script>
+  <script type="module" src="../js/builder.mjs?v=10"></script>
 </body>
 </html>

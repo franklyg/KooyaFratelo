@@ -1,0 +1,13 @@
+Name: Acme
+Style: STY-03
+Nav: NAV-01
+Footer: FTR-01
+Header: EHD-01
+Email footer: EFT-01
+Platform: klaviyo
+Home: HER-03, FEA-01, SOC-03, CTA-01
+About: CON-01, TEM-02
+Contact: FRM-01
+Welcome: EHR-01, ECN-01, ECT-01
+Promo: EHR-03, EPR-02, ECT-02
+Cart: EHR-08, EPR-04, ECT-01

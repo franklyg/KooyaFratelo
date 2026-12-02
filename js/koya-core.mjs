@@ -23,16 +23,62 @@ export const PAGE_FILES = {
   UTL: "pages/14-utility.html",
   ICO: "pages/15-icons.html",
   SLD: "pages/16-sliders.html",
-  EML: "pages/17-email.html"
+  EML: "pages/17-email.html",
+  EHD: "pages/20-email-headers.html",
+  EHR: "pages/21-email-heroes.html",
+  ECN: "pages/22-email-content.html",
+  EPR: "pages/23-email-products.html",
+  ESO: "pages/24-email-social.html",
+  ECT: "pages/25-email-cta.html",
+  EFT: "pages/26-email-footers.html",
+  ETX: "pages/27-email-transactional.html"
 };
 
-export const SITE_CSS = `body.site { background: var(--paper); }
+export const EMAIL_PREFIXES = ["EHD", "EHR", "ECN", "EPR", "ESO", "ECT", "EFT", "ETX", "EML"];
+
+export function isEmailCode(code) {
+  return EMAIL_PREFIXES.indexOf(String(code || "").split("-")[0]) !== -1;
+}
+
+export const SITE_CSS = `html, body.site { min-height: 100%; }
+body.site {
+  background: var(--paper);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 body.site .lib-bar,
 body.site .lib-side,
 body.site .lib-styles { display: none !important; }
 body.site [data-code] { display: block; }
 body.site .device-bar { display: none; }
 body.site .nav { position: sticky; top: 0; z-index: 40; background: var(--surface); }
+body.site [data-animate] { opacity: 1 !important; transform: none !important; }
+body.site .nav-links { display: flex !important; flex-wrap: wrap; }
+body.site .nav-links a.is-on { color: var(--ink); font-weight: 650; }
+body.site .site-shell--sidebar {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 0;
+}
+body.site .site-shell--sidebar aside {
+  background: var(--ink);
+  color: #efeae1;
+  padding: 22px;
+  min-height: 100%;
+  align-self: stretch;
+}
+body.site .site-shell--sidebar aside a {
+  display: flex;
+  gap: 10px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  color: #cfc8bc;
+}
+body.site .site-shell--sidebar aside a.is-on { background: #2a2824; color: #fff; }
+body.site .site-main { min-width: 0; }
 `;
 
 export const VERCEL_JSON = `{
@@ -76,6 +122,10 @@ const META_KEYS = {
   header: "nav",
   footer: "footer",
   foot: "footer",
+  emailheader: "emailHeader",
+  emailfooter: "emailFooter",
+  eheader: "emailHeader",
+  efooter: "emailFooter",
   platform: "platform",
   type: "type",
   kind: "type"
@@ -119,21 +169,30 @@ function codesFromValue(value) {
 
 export function parseBrief(text) {
   const pages = [];
-  const parsed = { pages, style: null, name: null, nav: null, footer: null, platform: null, type: null };
+  const parsed = { pages, style: null, name: null, nav: null, footer: null, emailHeader: null, emailFooter: null, platform: null, type: null };
   for (const line of String(text || "").split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith("#")) continue;
-    const kv = trimmed.match(/^([A-Za-z][A-Za-z ]*)\s*[:：=]\s*(.+)$/);
+    const kv = trimmed.match(/^([A-Za-z][A-Za-z ]*)\s*[:：=]\s*(.*)$/);
     if (!kv) continue;
     const key = kv[1].trim().toLowerCase().replace(/\s+/g, "");
     const value = kv[2].trim();
     const meta = META_KEYS[key];
     if (meta === "style") parsed.style = value;
     else if (meta === "name") parsed.name = value;
-    else if (meta === "nav") parsed.nav = codesFromValue(value)[0] || value.toUpperCase();
-    else if (meta === "footer") parsed.footer = codesFromValue(value)[0] || value.toUpperCase();
+    else if (meta === "nav") {
+      const code = codesFromValue(value)[0] || String(value).toUpperCase();
+      if (String(code).startsWith("EHD-")) parsed.emailHeader = code;
+      else parsed.nav = code;
+    } else if (meta === "footer") {
+      const code = codesFromValue(value)[0] || String(value).toUpperCase();
+      if (String(code).startsWith("EFT-")) parsed.emailFooter = code;
+      else parsed.footer = code;
+    } else if (meta === "emailHeader") parsed.emailHeader = codesFromValue(value)[0] || String(value).toUpperCase();
+    else if (meta === "emailFooter") parsed.emailFooter = codesFromValue(value)[0] || String(value).toUpperCase();
     else if (meta === "platform") parsed.platform = value;
     else if (meta === "type") parsed.type = value.toLowerCase();
+    else if (!value) pages.push({ name: kv[1].trim(), codes: [], file: slug(kv[1].trim()) });
     else if (/[A-Z]{2,3}-\d{2}/i.test(value)) pages.push(parsePageString(trimmed));
   }
   return parsed;
@@ -142,34 +201,151 @@ export function parseBrief(text) {
 export function normalizeChrome(parsed) {
   let nav = parsed.nav && String(parsed.nav).toUpperCase();
   let footer = parsed.footer && String(parsed.footer).toUpperCase();
+  let emailHeader = parsed.emailHeader && String(parsed.emailHeader).toUpperCase();
+  let emailFooter = parsed.emailFooter && String(parsed.emailFooter).toUpperCase();
   const pages = (parsed.pages || []).map((page) => {
     const navs = page.codes.filter((c) => c.startsWith("NAV-"));
     const ftrs = page.codes.filter((c) => c.startsWith("FTR-"));
+    const ehds = page.codes.filter((c) => c.startsWith("EHD-"));
+    const efts = page.codes.filter((c) => c.startsWith("EFT-"));
     if (!nav && navs[0]) nav = navs[0];
     if (!footer && ftrs[0]) footer = ftrs[0];
+    if (!emailHeader && ehds[0]) emailHeader = ehds[0];
+    if (!emailFooter && efts[0]) emailFooter = efts[0];
     return {
       ...page,
-      codes: page.codes.filter((c) => !c.startsWith("NAV-") && !c.startsWith("FTR-"))
+      codes: page.codes.filter((c) => !c.startsWith("NAV-") && !c.startsWith("FTR-") && !c.startsWith("EHD-") && !c.startsWith("EFT-"))
     };
   });
-  return { ...parsed, nav: nav || null, footer: footer || null, pages };
+  if (nav && nav.startsWith("EHD-")) { emailHeader = emailHeader || nav; nav = null; }
+  if (footer && footer.startsWith("EFT-")) { emailFooter = emailFooter || footer; footer = null; }
+  return {
+    ...parsed,
+    nav: nav || null,
+    footer: footer || null,
+    emailHeader: emailHeader || null,
+    emailFooter: emailFooter || null,
+    pages
+  };
 }
 
 export function isEmailBrief(parsed) {
   const type = String(parsed.type || "").toLowerCase();
   if (type === "email" || type === "emails" || type === "klaviyo" || type === "mailchimp") return true;
-  if (parsed.platform) return true;
-  const codes = (parsed.pages || []).flatMap((p) => p.codes);
-  return codes.length > 0 && codes.every((c) => c.startsWith("EML-"));
+  if (parsed.platform || parsed.emailHeader || parsed.emailFooter) return true;
+  const codes = [
+    parsed.emailHeader,
+    parsed.emailFooter,
+    ...(parsed.pages || []).flatMap((p) => p.codes)
+  ].filter(Boolean);
+  return codes.length > 0 && codes.every(isEmailCode);
 }
 
 export function detectKind(parsed) {
-  const codes = (parsed.pages || []).flatMap((p) => p.codes);
-  const hasEmail = codes.some((c) => c.startsWith("EML-"));
-  const hasSite = codes.some((c) => !c.startsWith("EML-"));
-  if (isEmailBrief(parsed) && !hasSite) return "email";
+  const codes = [
+    parsed.nav,
+    parsed.footer,
+    parsed.emailHeader,
+    parsed.emailFooter,
+    ...(parsed.pages || []).flatMap((p) => p.codes)
+  ].filter(Boolean);
+  const hasEmail = codes.some(isEmailCode);
+  const hasSite = codes.some((c) => !isEmailCode(c));
   if (hasEmail && hasSite) return "mixed";
+  if (isEmailBrief(parsed) && !hasSite) return "email";
   return "site";
+}
+
+export function splitBriefPages(parsed) {
+  const sitePages = [];
+  const emailPages = [];
+  for (const page of parsed.pages || []) {
+    const emailCodes = page.codes.filter(isEmailCode);
+    const siteCodes = page.codes.filter((c) => !isEmailCode(c));
+    if (siteCodes.length) sitePages.push({ ...page, codes: siteCodes, file: slug(page.name) });
+    if (emailCodes.length) emailPages.push({ ...page, codes: emailCodes, file: slug(page.name) });
+  }
+  return { sitePages, emailPages };
+}
+
+export function formatBrief(parsed) {
+  const style = parsed.style ? resolveStyle(parsed.style) : null;
+  const lines = [];
+  if (parsed.name) lines.push("Name: " + parsed.name);
+  if (style) lines.push("Style: " + style.code);
+  else if (parsed.style) lines.push("Style: " + parsed.style);
+  if (parsed.nav) lines.push("Nav: " + parsed.nav);
+  if (parsed.footer) lines.push("Footer: " + parsed.footer);
+  if (parsed.emailHeader) lines.push("Header: " + parsed.emailHeader);
+  if (parsed.emailFooter) lines.push("Email footer: " + parsed.emailFooter);
+  if (parsed.platform) lines.push("Platform: " + parsed.platform);
+  const kind = detectKind(parsed);
+  if (kind === "email" && !parsed.nav) lines.push("Type: email");
+  (parsed.pages || []).forEach((p) => lines.push(p.name + ": " + p.codes.join(", ")));
+  return lines.join("\n") + (lines.length ? "\n" : "");
+}
+
+export function prefixFiles(files, folder) {
+  return files.map((file) => ({ ...file, path: folder.replace(/\/+$/, "") + "/" + file.path }));
+}
+
+function cloneBrief(parsed) {
+  return {
+    ...parsed,
+    pages: (parsed.pages || []).map((page) => ({ ...page, codes: [...page.codes] }))
+  };
+}
+
+export function addCodeToBrief(parsed, code, pageName) {
+  const next = cloneBrief(parsed);
+  const c = String(code || "").toUpperCase();
+  if (!c) return { parsed: next, action: "none", added: false };
+  if (c.startsWith("STY-")) {
+    next.style = c;
+    return { parsed: next, action: "style", added: true };
+  }
+  if (c.startsWith("NAV-")) {
+    next.nav = c;
+    return { parsed: next, action: "nav", added: true };
+  }
+  if (c.startsWith("FTR-")) {
+    next.footer = c;
+    return { parsed: next, action: "footer", added: true };
+  }
+  if (c.startsWith("EHD-")) {
+    next.emailHeader = c;
+    return { parsed: next, action: "header", added: true };
+  }
+  if (c.startsWith("EFT-")) {
+    next.emailFooter = c;
+    return { parsed: next, action: "email-footer", added: true };
+  }
+  const fallback = isEmailCode(c) ? "Welcome" : "Home";
+  const name = String(pageName || (next.pages[0] && next.pages[0].name) || fallback).trim() || fallback;
+  let page = next.pages.find((p) => p.name.toLowerCase() === name.toLowerCase());
+  if (!page) {
+    page = { name, codes: [], file: slug(name) };
+    next.pages.push(page);
+  }
+  if (page.codes.includes(c)) {
+    return { parsed: next, action: "page", added: false, page: page.name };
+  }
+  page.codes.push(c);
+  return { parsed: next, action: "page", added: true, page: page.name };
+}
+
+export function mergePageIntoBrief(parsed, name, codes) {
+  const next = cloneBrief(parsed);
+  const list = (codes || []).map((c) => String(c).toUpperCase()).filter(Boolean);
+  let page = next.pages.find((p) => p.name.toLowerCase() === String(name).toLowerCase());
+  if (!page) {
+    page = { name, codes: [...list], file: slug(name) };
+    next.pages.push(page);
+    return { parsed: next, created: true, added: list.length, page: page.name };
+  }
+  const extra = list.filter((c) => !page.codes.includes(c));
+  page.codes.push(...extra);
+  return { parsed: next, created: false, added: extra.length, page: page.name };
 }
 
 function classListIncludes(tag, className) {
@@ -239,12 +415,47 @@ export function filesForCodes(codes) {
   return [...files];
 }
 
-export function wireLinks(html, pages) {
-  const links = pages.map((p) => `<a href="${p.file}">${esc(p.name)}</a>`).join("");
-  let out = html.replace(/<div class="nav-links"[^>]*>[\s\S]*?<\/div>/g, `<div class="nav-links">${links}</div>`);
-  out = out.replace(/<div class="nav-links-mobile"[^>]*>[\s\S]*?<\/div>/g, `<div class="nav-links-mobile" hidden>${links}</div>`);
-  out = out.replace(/<div class="f-links"[^>]*>[\s\S]*?<\/div>/g, `<div class="f-links">${links}</div>`);
+function pageAnchor(page, currentFile) {
+  const on = currentFile && page.file === currentFile ? " class=\"is-on\"" : "";
+  return `<a href="${page.file}"${on}>${esc(page.name)}</a>`;
+}
+
+export function wireLinks(html, pages, currentFile) {
+  const list = pages || [];
+  const home = list[0] ? list[0].file : "index.html";
+  const all = list.map((p) => pageAnchor(p, currentFile)).join("");
+  const groups = html.match(/<div class="nav-links"[^>]*>/g) || [];
+  let group = 0;
+  let out = html.replace(/<div class="nav-links"[^>]*>[\s\S]*?<\/div>/g, (full) => {
+    const open = full.match(/<div class="nav-links"[^>]*>/)[0];
+    group += 1;
+    if (groups.length === 2 && list.length > 1) {
+      const mid = Math.ceil(list.length / 2);
+      const slice = group === 1 ? list.slice(0, mid) : list.slice(mid);
+      return open + slice.map((p) => pageAnchor(p, currentFile)).join("") + "</div>";
+    }
+    return open + all + "</div>";
+  });
+  out = out.replace(/<div class="nav-links-mobile"[^>]*>[\s\S]*?<\/div>/g, `<div class="nav-links-mobile" hidden>${all}</div>`);
+  out = out.replace(/<div class="f-links"[^>]*>[\s\S]*?<\/div>/g, `<div class="f-links">${all}</div>`);
+  out = out.replace(/(<a class="logo"[^>]*href=")[^"]*"/g, `$1${home}"`);
   return out;
+}
+
+function isSidebarNav(library, nav) {
+  if (!nav) return false;
+  const item = library.get(nav);
+  return !!(item && /class="[^"]*side-nav/.test(item.html));
+}
+
+function wireSidebar(asideHtml, pages, currentFile) {
+  const logo = (asideHtml.match(/<div class="logo"[^>]*>[\s\S]*?<\/div>/) || [])[0]
+    || `<div class="logo" style="margin-bottom:22px"><span class="logo-mark">K</span></div>`;
+  const links = (pages || []).map((p) => {
+    const on = currentFile && p.file === currentFile ? " is-on" : "";
+    return `<a${on ? ` class="${on.trim()}"` : ""} href="${p.file}">${esc(p.name)}</a>`;
+  }).join("\n              ");
+  return `<aside>\n              ${logo}\n              ${links}\n            </aside>`;
 }
 
 export function pageTemplate({ title, styleId, body }) {
@@ -266,11 +477,11 @@ ${body}
 `;
 }
 
-function sectionHtml(library, code, pages, wire) {
+function sectionHtml(library, code, pages, wire, currentFile) {
   const item = library.get(code);
   if (!item) throw new Error(`Unknown section code: ${code}`);
   let html = stripDevice(item.html);
-  if (wire) html = wireLinks(html, pages);
+  if (wire) html = wireLinks(html, pages, currentFile);
   return `  <div data-code="${code}">\n${html}\n  </div>`;
 }
 
@@ -292,15 +503,26 @@ export function assembleSite({ pages, nav, footer, style, name, library, wire = 
   }
 
   const files = [];
+  const sidebar = isSidebarNav(library, nav);
   for (const page of list) {
-    const codes = [...(nav ? [nav] : []), ...page.codes, ...(footer ? [footer] : [])];
-    const parts = codes.map((code) => sectionHtml(library, code, list, wire));
+    let body;
+    if (sidebar) {
+      const navRaw = stripDevice(library.get(nav).html);
+      const asideMatch = navRaw.match(/<aside[\s\S]*?<\/aside>/i);
+      const aside = wireSidebar(asideMatch ? asideMatch[0] : "<aside></aside>", list, page.file);
+      const main = page.codes.map((code) => sectionHtml(library, code, list, wire, page.file)).join("\n");
+      const foot = footer ? sectionHtml(library, footer, list, wire, page.file) : "";
+      body = `  <div class="site-shell site-shell--sidebar">\n            ${aside}\n  <div class="site-main">\n${main}\n  </div>\n  </div>\n${foot}`;
+    } else {
+      const codes = [...(nav ? [nav] : []), ...page.codes, ...(footer ? [footer] : [])];
+      body = codes.map((code) => sectionHtml(library, code, list, wire, page.file)).join("\n");
+    }
     files.push({
       path: page.file,
       contents: pageTemplate({
         title: `${page.name} · ${siteName}`,
         styleId: stylePack.id,
-        body: parts.join("\n")
+        body
       })
     });
   }
@@ -394,33 +616,49 @@ ${body}
 `;
 }
 
-export function assembleEmails({ pages, platform, name, library }) {
+export function assembleEmails({ pages, platform, name, library, header, footer }) {
   const pack = resolvePlatform(platform);
   if (!pack) throw new Error("Pick a platform: klaviyo or mailchimp.");
   const siteName = name || "Emails";
   const files = [];
   const missing = [];
+  const chrome = [header, footer].filter(Boolean);
   for (const page of pages) {
-    for (const code of page.codes) {
+    for (const code of [...chrome, ...page.codes]) {
       if (!library.has(code)) missing.push(code);
     }
   }
   if (missing.length) throw new Error(`Unknown section code(s): ${[...new Set(missing)].join(", ")}`);
 
   for (const page of pages) {
-    page.codes.forEach((code, i) => {
-      const item = library.get(code);
-      const title = page.codes.length === 1 ? page.name : `${page.name} ${i + 1}`;
-      const file = slug(title);
-      files.push({
-        path: file,
-        contents: emailDocument({
-          title: `${title} · ${siteName}`,
-          preheader: item.preheader || title,
-          inner: item.html,
-          platform: pack
-        })
+    const assembled = page.codes.filter((c) => c.startsWith("EML-"));
+    if (assembled.length) {
+      assembled.forEach((code) => {
+        const item = library.get(code);
+        files.push({
+          path: slug(page.codes.length === 1 ? page.name : item.name),
+          contents: emailDocument({
+            title: `${page.name} · ${siteName}`,
+            preheader: item.preheader || page.name,
+            inner: item.html,
+            platform: pack
+          })
+        });
       });
+      continue;
+    }
+    const codes = [...(header ? [header] : []), ...page.codes, ...(footer ? [footer] : [])];
+    if (!codes.length) continue;
+    const inner = codes.map((code) => library.get(code).html).join("\n");
+    const first = library.get(codes[0]);
+    files.push({
+      path: slug(page.name),
+      contents: emailDocument({
+        title: `${page.name} · ${siteName}`,
+        preheader: first.preheader || page.name,
+        inner,
+        platform: pack
+      })
     });
   }
 

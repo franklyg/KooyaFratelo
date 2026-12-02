@@ -1,6 +1,32 @@
 # KooyaFratelo Library
 
-A Figma-style HTML / CSS / JS catalog of numbered website sections, plus email templates. Brief with codes instead of vibes.
+Two catalogs, same idea: numbered sections you brief with codes.
+
+- **Web** — HTML / CSS / JS site sections (`index.html`)
+- **Email** — table-based email sections (`email.html`)
+
+Switch with **Web** / **Email** in the header.
+
+## Open the library
+
+Do not open the HTML files from Finder (`file://`). Preview, copy, and zip download need a local server.
+
+```bash
+npm start
+```
+
+or:
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open **[http://127.0.0.1:4173](http://127.0.0.1:4173)**.
+
+- Site builder: [http://127.0.0.1:4173/pages/00-builder.html](http://127.0.0.1:4173/pages/00-builder.html)
+- Email builder: [http://127.0.0.1:4173/pages/18-email-builder.html](http://127.0.0.1:4173/pages/18-email-builder.html)
+
+## Web
 
 ```
 Name: Acme
@@ -26,14 +52,12 @@ Style codes stay the same across looks:
 
 ## Build without a terminal
 
-Open **Build a site** in the library (`pages/00-builder.html`).
+Each builder is exclusive:
 
-1. Upload a `.txt` brief (or paste / load the sample)
-2. Confirm **Website** or **Email**
-3. For email, pick **Klaviyo** or **Mailchimp**
-4. Download a zip
+- **Web** → Build a site (`pages/00-builder.html`) — website sections only
+- **Email** → Build emails (`pages/18-email-builder.html`) — email sections only, pick **Klaviyo** or **Mailchimp**
 
-Same brief format as the CLI. Built for people who should not have to open a terminal.
+Paste or upload a brief, preview the assembled pages or emails, then download the zip.
 
 ## Build from the terminal
 
@@ -60,6 +84,12 @@ node bin/koya.mjs email --out ../acme-emails --platform klaviyo --brief examples
 node bin/koya.mjs email --out ../acme-emails --platform mailchimp --brief examples/email-brief.txt
 ```
 
+Site + emails together (`examples/kit-brief.txt`):
+
+```bash
+node bin/koya.mjs kit --out ../acme-kit --platform klaviyo --brief examples/kit-brief.txt
+```
+
 ```bash
 node bin/koya.mjs list      # every section code
 node bin/koya.mjs styles    # STY-01 … STY-05
@@ -67,22 +97,36 @@ node bin/koya.mjs styles    # STY-01 … STY-05
 
 If an older brief still lists NAV/FTR on each page, the builder lifts them into global nav/footer and does not duplicate them.
 
-## Email templates
+## Email
 
-`EML-01` … `EML-08` are 600px, table-based, inline-CSS emails. Copy from a spec bar as **Klaviyo** or **Mailchimp**, or export a pack from Build / the CLI.
+Separate library. Mix sections like a site, or use an assembled letter.
+
+```
+Name: Acme
+Header: EHD-01
+Footer: EFT-01
+Welcome: EHR-01, ECN-01, ECT-01
+Promo: EHR-03, EPR-02, ECT-02
+```
+
+Or `Welcome: EML-01` for a finished template.
+
+| Prefix | Family |
+|---|---|
+| EHD | Headers (global) |
+| EHR | Heroes |
+| ECN | Content |
+| EPR | Products |
+| ESO | Social proof |
+| ECT | Calls to action |
+| EFT | Footers (global) |
+| ETX | Transactional |
+| EML | Assembled emails |
 
 Paste into:
 
 - **Klaviyo** — Emails → Templates → Create → Code your own
 - **Mailchimp** — Campaigns → Email → Code your own
-
-## Local
-
-```bash
-python3 -m http.server 4173
-```
-
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173).
 
 ## Vercel
 
@@ -99,6 +143,8 @@ npx vercel --prod
 ```
 
 ## Codes
+
+## Web codes
 
 | Prefix | Family |
 |---|---|
@@ -118,5 +164,4 @@ npx vercel --prod
 | FTR | Footers (global) |
 | UTL | Utility |
 | ICO | Icons |
-| EML | Email templates |
 | STY | Visual styles |

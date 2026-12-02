@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build emails · KooyaFratelo</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="email-builder" data-library="email" data-builder="email" data-root="pages">
+  <header class="lib-bar" id="lib-bar"></header>
+  <div class="lib-body">
+    <aside class="lib-side" id="lib-side"></aside>
+    <main class="lib-main">
+      <header class="lib-intro" data-animate>
+        <p class="lib-kicker">Email · Klaviyo / Mailchimp</p>
+        <h1>Combine sections. Preview. Download emails.</h1>
+        <p class="lede">This page builds emails only. Pick a platform, stack header / sections / footer in the brief, preview the letters, then download HTML to paste into the editor.</p>
+      </header>
+
+      <div class="brief-guide" data-animate>
+        <div class="brief-head" style="margin-bottom:10px">
+          <h2 class="h3">Example brief</h2>
+          <button class="btn btn--sm btn--ghost" type="button" data-load>Use this example</button>
+        </div>
+        <ol>
+          <li><strong>Globals</strong> — name, header, footer, and platform live in the cards and dropdowns. Not in the brief.</li>
+          <li><strong>Emails only</strong> — one line each: <code>Welcome: EHR-01, ECN-01, ECT-01</code></li>
+          <li>Preview the letters, then download the zip.</li>
+        </ol>
+        <pre class="brief">Welcome: EHR-01, ECN-01, ECT-01
+Promo: EHR-03, EPR-02, ECT-02
+Cart: EHR-08, EPR-04, ECT-01</pre>
+      </div>
+
+      <div class="brief-head">
+        <h2 class="h3">Platform</h2>
+        <span class="tiny">Click a card. Merge tags are written into the HTML.</span>
+      </div>
+      <div class="builder-choice" data-platform-wrap>
+        <label class="builder-choice-card is-on">
+          <input type="radio" name="koya-platform" value="klaviyo" data-platform checked />
+          <span class="eyebrow">Klaviyo</span>
+          <span class="h3">{{ first_name }}</span>
+          <span class="tiny">Emails → Templates → Create → Code your own</span>
+          <span class="pick-state" data-pick-state>Selected</span>
+        </label>
+        <label class="builder-choice-card">
+          <input type="radio" name="koya-platform" value="mailchimp" data-platform />
+          <span class="eyebrow">Mailchimp</span>
+          <span class="h3">*|FNAME|*</span>
+          <span class="tiny">Campaigns → Email → Code your own</span>
+          <span class="pick-state" data-pick-state>Select</span>
+        </label>
+      </div>
+
+      <div class="brief-head">
+        <h2 class="h3">Add emails</h2>
+        <span class="tiny">Click to add a line to the brief</span>
+      </div>
+      <div class="example-pages" data-examples></div>
+
+      <label class="builder-drop" data-drop>
+        <input type="file" accept=".txt,text/plain" data-file />
+        <p class="h3">Drop a .txt brief here</p>
+        <p class="tiny" style="margin-top:8px">or click to choose a file. You can also paste below.</p>
+      </label>
+
+      <div class="grid-2 builder-layout" style="margin:22px 0;align-items:start">
+        <label class="field">
+          <span>Emails</span>
+          <textarea class="textarea" data-brief rows="16" placeholder="Welcome: EHR-01, ECN-01, ECT-01"></textarea>
+        </label>
+        <div class="stack">
+          <label class="field">
+            <span>Name</span>
+            <input class="input" data-name placeholder="Acme" value="Acme" />
+          </label>
+          <label class="field">
+            <span>Global header</span>
+            <select class="select" data-nav>
+              <option value="">None</option>
+              <option value="EHD-01" selected>EHD-01 Dark logo + view in browser</option>
+              <option value="EHD-02">EHD-02 Centered wordmark</option>
+              <option value="EHD-03">EHD-03 Logo + shop link</option>
+              <option value="EHD-04">EHD-04 Preheader strip</option>
+              <option value="EHD-05">EHD-05 Issue / date</option>
+              <option value="EHD-06">EHD-06 Minimal wordmark</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Global footer</span>
+            <select class="select" data-footer>
+              <option value="">None</option>
+              <option value="EFT-01" selected>EFT-01 Dark legal</option>
+              <option value="EFT-02">EFT-02 Centered unsubscribe</option>
+              <option value="EFT-03">EFT-03 Social + address</option>
+              <option value="EFT-04">EFT-04 Light legal band</option>
+              <option value="EFT-05">EFT-05 Slim one-liner</option>
+              <option value="EFT-06">EFT-06 Brand + links</option>
+            </select>
+          </label>
+          <p class="tiny">Header and footer wrap every composed email. Skip them if you use an assembled EML template.</p>
+        </div>
+      </div>
+
+      <div class="brief-head">
+        <h2 class="h3">Preview</h2>
+        <div class="row wrap">
+          <span class="tiny" data-preview-status></span>
+          <button class="btn btn--sm btn--ghost" type="button" data-refresh-preview>Refresh preview</button>
+        </div>
+      </div>
+      <div class="preview-tabs" data-preview-tabs></div>
+      <iframe class="preview-frame preview-frame--email" data-preview-frame title="Email preview" sandbox="allow-same-origin"></iframe>
+
+      <div class="row wrap" style="margin-top:22px">
+        <button class="btn" type="button" data-download>Download email zip</button>
+      </div>
+      <p class="tiny" style="margin-top:12px">CLI: <code>node bin/koya.mjs email --platform klaviyo --brief examples/email-brief.txt --out ../emails</code></p>
+    </main>
+  </div>
+  <script src="../js/icons.js?v=2"></script>
+  <script src="../js/app.js?v=7"></script>
+  <script type="module" src="../js/builder.mjs?v=10"></script>
+</body>
+</html>

@@ -138,10 +138,15 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function boot() {
     if (window.koyaInjectIcons) koyaInjectIcons();
     bindUI();
     initSwipers();
     animate();
-  });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();

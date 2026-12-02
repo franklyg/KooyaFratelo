@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Email library · KooyaFratelo</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body data-page="email-index" data-library="email">
+  <header class="lib-bar" id="lib-bar"></header>
+  <div class="lib-body">
+    <aside class="lib-side" id="lib-side"></aside>
+    <main class="lib-main">
+      <div class="catalog-hero">
+        <div data-animate>
+          <p class="lib-kicker">Email library · Klaviyo / Mailchimp</p>
+          <h1>A Figma-style library of email sections, coded and numbered.</h1>
+          <p class="lede" style="margin-top:16px">Separate from the web library. Headers, heroes, products, CTAs, and footers as mix-and-match blocks — plus assembled letters you can paste into Klaviyo or Mailchimp.</p>
+          <div class="stat-row">
+            <div><b>54</b><span class="tiny">Sections</span></div>
+            <div><b>9</b><span class="tiny">Pages</span></div>
+            <div><b>8</b><span class="tiny">Full emails</span></div>
+            <div><b>9</b><span class="tiny">Prefixes</span></div>
+          </div>
+        </div>
+        <div class="card" data-animate="scale" style="--d:.12s">
+          <p class="eyebrow">How to brief</p>
+          <p style="margin:10px 0 14px">“Header EHD-01, footer EFT-01. Welcome EHR-01, ECN-01, ECT-01.” Or pick an assembled EML template.</p>
+          <p class="tiny">Copy any code from a spec bar. Use Build to upload a .txt and download Klaviyo or Mailchimp HTML.</p>
+        </div>
+      </div>
+
+      <div class="brief-head">
+        <h2 class="h3">Pages</h2>
+        <span class="tiny">Email sections grouped like Figma pages</span>
+      </div>
+      <div class="page-cards" id="page-cards"></div>
+
+      <div class="brief-head">
+        <h2 class="h3">Sample LLM brief</h2>
+        <button class="btn btn--sm btn--ghost" type="button" onclick="navigator.clipboard.writeText(document.getElementById('sample-brief').textContent)">Copy brief</button>
+      </div>
+      <pre class="brief" id="sample-brief"></pre>
+
+      <div class="brief-head" style="margin-top:40px">
+        <h2 class="h3">Inventory</h2>
+        <span class="tiny" id="inv-count">54 sections</span>
+      </div>
+      <p class="tiny" style="margin-bottom:12px">Filter with the header search, or add <span class="code">?q=hero</span> to the URL.</p>
+      <div class="card" style="padding:8px 16px">
+        <table class="inventory" id="inventory">
+          <thead>
+            <tr><th>Code</th><th>Section</th><th>Page</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="filter-empty" id="filter-empty" hidden>No sections match.</p>
+      </div>
+    </main>
+  </div>
+  <script src="js/icons.js?v=2"></script>
+  <script src="js/app.js?v=7"></script>
+</body>
+</html>
