@@ -1,61 +1,140 @@
 (function () {
   function bindUI() {
-    document.querySelectorAll("[data-tabs]").forEach(function (root) {
-      var tabs = root.querySelectorAll(".tab");
-      var panels = root.querySelectorAll("[data-panel]");
-      tabs.forEach(function (tab, i) {
-        tab.addEventListener("click", function () {
-          tabs.forEach(function (t) { t.classList.remove("is-on"); });
-          panels.forEach(function (p) { p.hidden = true; });
-          tab.classList.add("is-on");
-          if (panels[i]) panels[i].hidden = false;
-        });
-      });
-    });
+    document.addEventListener("click", function (e) {
+      var tab = e.target.closest("[data-tabs] .tab");
+      if (tab) {
+        var tabsRoot = tab.closest("[data-tabs]");
+        var tabs = tabsRoot.querySelectorAll(".tab");
+        var panels = tabsRoot.querySelectorAll("[data-panel]");
+        var i = Array.prototype.indexOf.call(tabs, tab);
+        tabs.forEach(function (t) { t.classList.remove("is-on"); });
+        panels.forEach(function (p) { p.hidden = true; });
+        tab.classList.add("is-on");
+        if (panels[i]) panels[i].hidden = false;
+        return;
+      }
 
-    document.querySelectorAll(".acc-item button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var item = btn.parentElement;
+      var accBtn = e.target.closest(".acc-item > button");
+      if (accBtn) {
+        var item = accBtn.parentElement;
         var open = item.classList.contains("open");
         item.parentElement.querySelectorAll(".acc-item").forEach(function (el) { el.classList.remove("open"); });
         if (!open) item.classList.add("open");
-      });
-    });
+        return;
+      }
 
-    document.querySelectorAll("[data-toggle]").forEach(function (root) {
-      root.querySelectorAll("button").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          root.querySelectorAll("button").forEach(function (b) { b.classList.remove("is-on"); });
-          btn.classList.add("is-on");
-          var monthly = btn.getAttribute("data-mode") === "mo";
-          root.parentElement.querySelectorAll("[data-price]").forEach(function (el) {
+      var toggleBtn = e.target.closest("[data-toggle] button");
+      if (toggleBtn) {
+        var toggleRoot = toggleBtn.closest("[data-toggle]");
+        toggleRoot.querySelectorAll("button").forEach(function (b) { b.classList.remove("is-on"); });
+        toggleBtn.classList.add("is-on");
+        var monthly = toggleBtn.getAttribute("data-mode") === "mo";
+        var priceRoot = toggleRoot.parentElement;
+        if (priceRoot) {
+          priceRoot.querySelectorAll("[data-price]").forEach(function (el) {
             el.textContent = monthly ? el.getAttribute("data-mo") : el.getAttribute("data-yr");
           });
-        });
-      });
-    });
+        }
+        return;
+      }
 
-    document.querySelectorAll("[data-dismiss]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var target = btn.closest("[data-banner]");
-        if (target) target.style.display = "none";
-      });
-    });
+      var dismiss = e.target.closest("[data-dismiss]");
+      if (dismiss) {
+        var banner = dismiss.closest("[data-banner]");
+        if (banner) banner.style.display = "none";
+        return;
+      }
 
-    document.querySelectorAll("[data-nav-toggle]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var root = btn.closest("nav") || btn.closest("[data-code]") || btn.parentElement;
-        var links = root.parentElement && root.parentElement.querySelector(".nav-links-mobile");
+      var navToggle = e.target.closest("[data-nav-toggle]");
+      if (navToggle) {
+        var navRoot = navToggle.closest("[data-code]") || navToggle.closest("nav") || navToggle.parentElement;
+        var links = navRoot.querySelector(".nav-links-mobile");
+        if (!links && navRoot.parentElement) links = navRoot.parentElement.querySelector(".nav-links-mobile");
         if (!links) links = document.querySelector(".nav-links-mobile");
-        if (links) links.hidden = !links.hidden;
-      });
+        if (links) {
+          links.hidden = !links.hidden;
+          navToggle.setAttribute("aria-expanded", links.hidden ? "false" : "true");
+        }
+        return;
+      }
+
+      var npsBtn = e.target.closest(".nps button");
+      if (npsBtn) {
+        npsBtn.type = "button";
+        npsBtn.parentElement.querySelectorAll("button").forEach(function (b) { b.classList.remove("is-on"); });
+        npsBtn.classList.add("is-on");
+        return;
+      }
+
+      var chip = e.target.closest(".chip");
+      if (chip) {
+        var group = chip.parentElement;
+        var exclusive = false;
+        group.querySelectorAll(".chip").forEach(function (c) {
+          if (c.textContent.trim() === "All") exclusive = true;
+        });
+        if (exclusive) {
+          group.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("is-on"); });
+          chip.classList.add("is-on");
+        } else {
+          chip.classList.toggle("is-on");
+        }
+        return;
+      }
+
+      var swatch = e.target.closest(".swatch");
+      if (swatch) {
+        swatch.parentElement.querySelectorAll(".swatch").forEach(function (s) { s.classList.remove("is-on"); });
+        swatch.classList.add("is-on");
+        return;
+      }
+
+      var play = e.target.closest(".play-btn");
+      if (play) {
+        play.classList.toggle("is-on");
+        play.setAttribute("aria-pressed", play.classList.contains("is-on") ? "true" : "false");
+        return;
+      }
+
+      var switchBtn = e.target.closest("[data-switch]");
+      if (switchBtn) {
+        var turningOn = switchBtn.textContent.trim() === "Off";
+        switchBtn.textContent = turningOn ? "On" : "Off";
+        switchBtn.classList.toggle("btn--ghost", !turningOn);
+        return;
+      }
+
+      var pagerItem = e.target.closest(".pager a, .pager span");
+      if (pagerItem) {
+        e.preventDefault();
+        var label = pagerItem.textContent.trim();
+        if (/^\d+$/.test(label)) {
+          pagerItem.parentElement.querySelectorAll("a, span").forEach(function (el) {
+            if (/^\d+$/.test(el.textContent.trim())) el.classList.remove("on");
+          });
+          pagerItem.classList.add("on");
+        }
+        return;
+      }
+
+      var megaTrigger = e.target.closest("[data-mega-trigger]");
+      if (megaTrigger) {
+        e.preventDefault();
+        var mega = megaTrigger.closest(".nav-mega");
+        if (mega) mega.classList.toggle("is-open");
+        return;
+      }
+
+      if (!e.target.closest(".nav-mega")) {
+        document.querySelectorAll(".nav-mega.is-open").forEach(function (el) { el.classList.remove("is-open"); });
+      }
+
+      var hashLink = e.target.closest('a[href="#"]');
+      if (hashLink) e.preventDefault();
     });
 
-    document.querySelectorAll(".nps button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        btn.parentElement.querySelectorAll("button").forEach(function (b) { b.classList.remove("is-on"); });
-        btn.classList.add("is-on");
-      });
+    document.addEventListener("submit", function (e) {
+      e.preventDefault();
     });
   }
 

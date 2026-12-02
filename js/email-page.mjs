@@ -53,4 +53,9 @@ document.addEventListener("click", async (e) => {
     ta.remove();
     toast("Copied " + spec.code + " for " + platform);
   }
+  const bar = btn.closest(".spec-bar");
+  if (bar) {
+    bar.querySelectorAll("[data-copy-email]").forEach((b) => b.classList.remove("is-on"));
+    btn.classList.add("is-on");
+  }
 });

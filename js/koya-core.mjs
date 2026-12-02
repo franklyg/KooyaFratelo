@@ -53,6 +53,13 @@ body.site .lib-styles { display: none !important; }
 body.site [data-code] { display: block; }
 body.site .device-bar { display: none; }
 body.site .nav { position: sticky; top: 0; z-index: 40; background: var(--surface); }
+body.site .nav-mega { position: sticky; top: 0; z-index: 50; overflow: visible; }
+body.site .nav-mega .nav { position: relative; }
+body.site .nav-mega .mega {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 51;
+  background: var(--surface); box-shadow: var(--shadow);
+}
+body.site [data-code]:has(.nav-mega) { overflow: visible; }
 body.site [data-animate] { opacity: 1 !important; transform: none !important; }
 body.site .nav-links { display: flex !important; flex-wrap: wrap; }
 body.site .nav-links a.is-on { color: var(--ink); font-weight: 650; }
@@ -332,6 +339,105 @@ export function addCodeToBrief(parsed, code, pageName) {
   }
   page.codes.push(c);
   return { parsed: next, action: "page", added: true, page: page.name };
+}
+
+export function removeCodeFromBrief(parsed, code, pageName) {
+  const next = cloneBrief(parsed);
+  const c = String(code || "").toUpperCase();
+  if (!c) return { parsed: next, action: "none" };
+  if (c.startsWith("STY-")) {
+    if (next.style === c) next.style = null;
+    return { parsed: next, action: "style" };
+  }
+  if (c.startsWith("NAV-")) {
+    if (next.nav === c) next.nav = null;
+    return { parsed: next, action: "nav" };
+  }
+  if (c.startsWith("FTR-")) {
+    if (next.footer === c) next.footer = null;
+    return { parsed: next, action: "footer" };
+  }
+  if (c.startsWith("EHD-")) {
+    if (next.emailHeader === c) next.emailHeader = null;
+    return { parsed: next, action: "header" };
+  }
+  if (c.startsWith("EFT-")) {
+    if (next.emailFooter === c) next.emailFooter = null;
+    return { parsed: next, action: "email-footer" };
+  }
+  const target = String(pageName || "").trim().toLowerCase();
+  next.pages.forEach((page) => {
+    if (target && page.name.toLowerCase() !== target) return;
+    page.codes = page.codes.filter((item) => item !== c);
+  });
+  return { parsed: next, action: "page" };
+}
+
+export function removePageFromBrief(parsed, name) {
+  const next = cloneBrief(parsed);
+  const key = String(name || "").trim().toLowerCase();
+  next.pages = next.pages.filter((page) => page.name.toLowerCase() !== key);
+  return next;
+}
+
+export function emptyDraft(kind) {
+  const email = kind === "email";
+  return {
+    v: 1,
+    name: "Acme",
+    style: "STY-03",
+    nav: "",
+    footer: "",
+    emailHeader: "",
+    emailFooter: "",
+    platform: "klaviyo",
+    pages: [],
+    activePage: email ? "Welcome" : "Home",
+    pinned: true,
+    open: false
+  };
+}
+
+export function draftHasContent(draft) {
+  if (!draft) return false;
+  if ((draft.pages || []).length) return true;
+  return !!(draft.nav || draft.footer || draft.emailHeader || draft.emailFooter);
+}
+
+export function draftCount(draft) {
+  if (!draft) return 0;
+  const pages = (draft.pages || []).reduce((n, page) => n + (page.codes || []).length, 0);
+  return pages + (draft.nav ? 1 : 0) + (draft.footer ? 1 : 0) + (draft.emailHeader ? 1 : 0) + (draft.emailFooter ? 1 : 0);
+}
+
+const DRAFT_KEYS = { web: "koya-draft-web", email: "koya-draft-email" };
+
+export function loadDraft(kind) {
+  const base = emptyDraft(kind);
+  if (typeof localStorage === "undefined") return base;
+  try {
+    const raw = localStorage.getItem(kind === "email" ? DRAFT_KEYS.email : DRAFT_KEYS.web);
+    if (!raw) return base;
+    const parsed = JSON.parse(raw);
+    const pages = Array.isArray(parsed.pages)
+      ? parsed.pages.map((page) => ({
+        name: String(page.name || "").trim() || (kind === "email" ? "Welcome" : "Home"),
+        codes: Array.isArray(page.codes) ? page.codes.map((c) => String(c).toUpperCase()) : []
+      }))
+      : [];
+    return Object.assign(base, parsed, { pages });
+  } catch (err) {
+    return base;
+  }
+}
+
+export function saveDraft(kind, draft) {
+  if (typeof localStorage === "undefined") return;
+  try {
+    const next = Object.assign(emptyDraft(kind), draft || {});
+    next.pages = Array.isArray(next.pages) ? next.pages : [];
+    localStorage.setItem(kind === "email" ? DRAFT_KEYS.email : DRAFT_KEYS.web, JSON.stringify(next));
+  } catch (err) {}
 }
 
 export function mergePageIntoBrief(parsed, name, codes) {

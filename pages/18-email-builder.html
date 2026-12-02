@@ -105,13 +105,18 @@ Cart: EHR-08, EPR-04, ECT-01</pre>
 
       <div class="brief-head">
         <h2 class="h3">Preview</h2>
-        <div class="row wrap">
-          <span class="tiny" data-preview-status></span>
-          <button class="btn btn--sm btn--ghost" type="button" data-refresh-preview>Refresh preview</button>
-        </div>
+        <span class="tiny" data-preview-status></span>
       </div>
-      <div class="preview-tabs" data-preview-tabs></div>
-      <iframe class="preview-frame preview-frame--email" data-preview-frame title="Email preview" sandbox="allow-same-origin"></iframe>
+      <div class="preview-stage" data-preview-stage>
+        <div class="preview-stage-bar">
+          <div class="preview-tabs" data-preview-tabs></div>
+          <div class="row wrap">
+            <button class="btn btn--sm btn--ghost" type="button" data-refresh-preview>Refresh</button>
+            <button class="btn btn--sm" type="button" data-preview-full>Fullscreen</button>
+          </div>
+        </div>
+        <iframe class="preview-frame preview-frame--email" data-preview-frame title="Email preview" sandbox="allow-same-origin"></iframe>
+      </div>
 
       <div class="row wrap" style="margin-top:22px">
         <button class="btn" type="button" data-download>Download email zip</button>
@@ -120,7 +125,7 @@ Cart: EHR-08, EPR-04, ECT-01</pre>
     </main>
   </div>
   <script src="../js/icons.js?v=2"></script>
-  <script src="../js/app.js?v=7"></script>
-  <script type="module" src="../js/builder.mjs?v=10"></script>
+  <script src="../js/app.js?v=10"></script>
+  <script type="module" src="../js/builder.mjs?v=13"></script>
 </body>
 </html>

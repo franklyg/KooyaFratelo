@@ -79,9 +79,9 @@
       <article class="spec" id="UTL-06">
         <header class="spec-bar"><span class="spec-code">UTL-06</span><span class="spec-name">Modal</span><button class="spec-copy" type="button">Copy</button></header>
         <div class="spec-canvas">
-          <div class="modal-back">
+          <div class="modal-back" data-banner>
             <div class="modal">
-              <div class="between"><h3 class="h3">Start a project</h3><button class="btn btn--ghost btn--sm" type="button"><svg class="ico"><use href="#i-x"></use></svg></button></div>
+              <div class="between"><h3 class="h3">Start a project</h3><button class="btn btn--ghost btn--sm" type="button" data-dismiss aria-label="Close"><svg class="ico"><use href="#i-x"></use></svg></button></div>
               <p class="muted" style="margin:10px 0 16px">Give it a name. You can assign sections next.</p>
               <input class="input" placeholder="Project name" />
               <button class="btn btn--block" style="margin-top:12px" type="button">Create</button>
@@ -143,8 +143,8 @@
           <div class="card stack">
             <h3 class="h3">Cookies</h3>
             <div class="between"><span>Necessary</span><strong>On</strong></div>
-            <div class="between"><span>Analytics</span><button class="btn btn--sm btn--ghost" type="button">Off</button></div>
-            <div class="between"><span>Marketing</span><button class="btn btn--sm btn--ghost" type="button">Off</button></div>
+            <div class="between"><span>Analytics</span><button class="btn btn--sm btn--ghost" type="button" data-switch>Off</button></div>
+            <div class="between"><span>Marketing</span><button class="btn btn--sm btn--ghost" type="button" data-switch>Off</button></div>
             <button class="btn" type="button">Save</button>
           </div>
         </div>
@@ -153,14 +153,14 @@
       <article class="spec" id="UTL-12">
         <header class="spec-bar"><span class="spec-code">UTL-12</span><span class="spec-name">Age / access overlay</span><button class="spec-copy" type="button">Copy</button></header>
         <div class="spec-canvas">
-          <div class="modal-back">
+          <div class="modal-back" data-banner>
             <div class="modal center">
               <div class="logo" style="justify-content:center;margin-bottom:10px"><span class="logo-mark">K</span></div>
               <h3 class="h3">Are you 21 or older?</h3>
               <p class="muted" style="margin:10px 0 16px">Required to enter this catalog.</p>
               <div class="row" style="justify-content:center">
-                <button class="btn btn--ghost" type="button">No</button>
-                <button class="btn" type="button">Yes</button>
+                <button class="btn btn--ghost" type="button" data-dismiss>No</button>
+                <button class="btn" type="button" data-dismiss>Yes</button>
               </div>
             </div>
           </div>
@@ -169,6 +169,6 @@
     </main>
   </div>
   <script src="../js/icons.js?v=2"></script>
-  <script src="../js/app.js?v=7"></script>
+  <script src="../js/app.js?v=10"></script>
 </body>
 </html>

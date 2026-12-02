@@ -9,6 +9,9 @@ import {
   resolvePlatform,
   splitBriefPages,
   mergePageIntoBrief,
+  loadDraft,
+  saveDraft,
+  draftHasContent,
   SITE_CSS
 } from "./koya-core.mjs";
 
@@ -54,8 +57,12 @@ const platformWrap = document.querySelector("[data-platform-wrap]");
 const tabsEl = document.querySelector("[data-preview-tabs]");
 const frameEl = document.querySelector("[data-preview-frame]");
 const previewStatus = document.querySelector("[data-preview-status]");
+const stageEl = document.querySelector("[data-preview-stage]");
+const fullBtn = document.querySelector("[data-preview-full]");
 
+const KIND = MODE === "email" ? "email" : "web";
 let selectedPlatform = MODE === "email" ? "klaviyo" : null;
+let persistReady = false;
 let previewItems = [];
 let previewIndex = 0;
 let previewTimer = 0;
@@ -105,6 +112,23 @@ function formatPagesBrief(parsed) {
   return pages.map((p) => p.name + ": " + p.codes.join(", ")).join("\n") + "\n";
 }
 
+function persistDraft() {
+  if (!persistReady || !briefEl) return;
+  const parsed = parsedFromUi();
+  const prev = loadDraft(KIND);
+  saveDraft(KIND, Object.assign({}, prev, {
+    name: parsed.name,
+    style: parsed.style || prev.style,
+    nav: parsed.nav || "",
+    footer: parsed.footer || "",
+    emailHeader: parsed.emailHeader || "",
+    emailFooter: parsed.emailFooter || "",
+    platform: parsed.platform || selectedPlatform || prev.platform,
+    pages: parsed.pages || [],
+    activePage: parsed.pages && parsed.pages[0] ? parsed.pages[0].name : prev.activePage
+  }));
+}
+
 function writeBrief(parsed) {
   const next = parsedFromUi();
   next.name = parsed.name || next.name;
@@ -119,6 +143,7 @@ function writeBrief(parsed) {
   applyParsedToFields(next);
   renderExamples();
   syncPlatform();
+  persistDraft();
   schedulePreview();
 }
 
@@ -147,6 +172,7 @@ function loadText(text) {
   briefEl.value = formatPagesBrief(parsed);
   renderExamples();
   syncPlatform();
+  persistDraft();
   schedulePreview();
 }
 
@@ -419,15 +445,41 @@ async function download() {
   }
 }
 
-loadText(MODE === "email" ? SAMPLE_EMAIL : SAMPLE_SITE);
+(function bootBuilder() {
+  const stored = loadDraft(KIND);
+  if (draftHasContent(stored)) {
+    applyParsedToFields(stored);
+    if (MODE === "site") {
+      if (navEl) navEl.value = stored.nav && navEl.querySelector(`[value="${stored.nav}"]`) ? stored.nav : "";
+      if (footerEl) footerEl.value = stored.footer && footerEl.querySelector(`[value="${stored.footer}"]`) ? stored.footer : "";
+    } else {
+      if (navEl) navEl.value = stored.emailHeader && navEl.querySelector(`[value="${stored.emailHeader}"]`) ? stored.emailHeader : "";
+      if (footerEl) footerEl.value = stored.emailFooter && footerEl.querySelector(`[value="${stored.emailFooter}"]`) ? stored.emailFooter : "";
+      if (stored.platform) selectedPlatform = String(stored.platform).toLowerCase();
+    }
+    if (nameEl && stored.name) nameEl.value = stored.name;
+    briefEl.value = formatPagesBrief(stored);
+    renderExamples();
+    syncPlatform();
+    persistReady = true;
+    schedulePreview();
+    toast("Loaded your saved brief");
+    return;
+  }
+  persistReady = false;
+  loadText(MODE === "email" ? SAMPLE_EMAIL : SAMPLE_SITE);
+  persistReady = true;
+})();
 
 [briefEl, nameEl, styleEl, navEl, footerEl].filter(Boolean).forEach((el) => {
   el.addEventListener("input", () => {
     renderExamples();
+    persistDraft();
     schedulePreview();
   });
   el.addEventListener("change", () => {
     renderExamples();
+    persistDraft();
     schedulePreview();
   });
 });
@@ -507,6 +559,25 @@ window.addEventListener("message", (e) => {
   if (!e.data || !e.data.koyaPage || !previewItems.length) return;
   const i = previewItems.findIndex((item) => item.file === e.data.koyaPage);
   if (i >= 0) showPreviewItem(i);
+});
+
+function setPreviewFull(on) {
+  if (!stageEl) return;
+  stageEl.classList.toggle("is-full", on);
+  document.body.classList.toggle("preview-full", on);
+  if (fullBtn) {
+    fullBtn.textContent = on ? "Close" : "Fullscreen";
+    fullBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+
+if (fullBtn) {
+  fullBtn.addEventListener("click", () => setPreviewFull(!stageEl.classList.contains("is-full")));
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (stageEl && stageEl.classList.contains("is-full")) setPreviewFull(false);
 });
 
 const previewBtn = document.querySelector("[data-refresh-preview]");

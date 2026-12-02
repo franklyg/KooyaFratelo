@@ -63,29 +63,31 @@
       <article class="spec" id="NAV-04">
         <header class="spec-bar"><span class="spec-code">NAV-04</span><span class="spec-name">Mega menu</span><button class="spec-copy" type="button">Copy</button></header>
         <div class="spec-canvas">
-          <nav class="nav nav--split">
-            <a class="logo" href="#"><span class="logo-mark">K</span> Kooya</a>
-            <div class="nav-links">
-              <a href="#">Product</a><a href="#" style="text-decoration:underline">Solutions</a><a href="#">Pricing</a><a href="#">Docs</a>
-            </div>
-            <a class="btn btn--sm" href="#">Get started</a>
-          </nav>
-          <div class="mega">
-            <div>
-              <h4>Platform</h4>
-              <a href="#">Design system</a><a href="#">Section library</a><a href="#">Icon set</a><a href="#">Motion kit</a>
-            </div>
-            <div>
-              <h4>Industries</h4>
-              <a href="#">Studios</a><a href="#">Retail</a><a href="#">Hospitality</a><a href="#">SaaS</a>
-            </div>
-            <div>
-              <h4>Resources</h4>
-              <a href="#">Guides</a><a href="#">Templates</a><a href="#">Changelog</a>
-            </div>
-            <div class="card" style="padding:0;overflow:hidden">
-              <div class="ph ph--warm" style="min-height:90px;border-radius:0"></div>
-              <div style="padding:12px"><strong>New: Shop kit</strong><p class="tiny">SHP-01 through SHP-08</p></div>
+          <div class="nav-mega">
+            <nav class="nav nav--split">
+              <a class="logo" href="#"><span class="logo-mark">K</span> Kooya</a>
+              <div class="nav-links">
+                <a href="#">Product</a><a href="#" data-mega-trigger>Solutions</a><a href="#">Pricing</a><a href="#">Docs</a>
+              </div>
+              <a class="btn btn--sm" href="#">Get started</a>
+            </nav>
+            <div class="mega">
+              <div>
+                <h4>Platform</h4>
+                <a href="#">Design system</a><a href="#">Section library</a><a href="#">Icon set</a><a href="#">Motion kit</a>
+              </div>
+              <div>
+                <h4>Industries</h4>
+                <a href="#">Studios</a><a href="#">Retail</a><a href="#">Hospitality</a><a href="#">SaaS</a>
+              </div>
+              <div>
+                <h4>Resources</h4>
+                <a href="#">Guides</a><a href="#">Templates</a><a href="#">Changelog</a>
+              </div>
+              <div class="card" style="padding:0;overflow:hidden">
+                <div class="ph ph--warm" style="min-height:90px;border-radius:0"></div>
+                <div style="padding:12px"><strong>New: Shop kit</strong><p class="tiny">SHP-01 through SHP-08</p></div>
+              </div>
             </div>
           </div>
         </div>
@@ -146,8 +148,8 @@
         <div class="spec-canvas">
           <nav class="nav" style="border-bottom:1px solid var(--line)">
             <a class="logo" href="#"><span class="logo-mark">K</span> Kooya Journal</a>
-            <div class="nav-links">
-              <a href="#" style="border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:-17px;font-weight:600">Editorial</a>
+            <div class="nav-links" data-nav-tabs>
+              <a href="#" class="is-on">Editorial</a>
               <a href="#">Culture</a><a href="#">Design</a><a href="#">Practice</a>
             </div>
           </nav>
@@ -181,6 +183,6 @@
     </main>
   </div>
   <script src="../js/icons.js?v=2"></script>
-  <script src="../js/app.js?v=7"></script>
+  <script src="../js/app.js?v=10"></script>
 </body>
 </html>

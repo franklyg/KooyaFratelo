@@ -350,7 +350,7 @@
       '<div class="lib-actions">' +
       '<button class="btn btn--sm btn--ghost" data-copy-page>Copy page codes</button>' +
       (lib === "web" ? '<a class="btn btn--sm btn--ghost" href="' + prefix + 'pages/15-icons.html">Icons</a>' : "") +
-      '<a class="btn btn--sm" href="' + build + '">Build</a>' +
+      '<a class="btn btn--sm" href="' + build + '" data-draft-build-link>Build</a>' +
       "</div></div>" +
       (lib === "web"
         ? '<div class="lib-styles">' +
@@ -444,6 +444,325 @@
     location.href = (currentLibrary() === "email" ? prefix + "email.html" : prefix + "index.html") + "?q=" + encodeURIComponent(q);
   }
 
+  var expandState = { placeholder: null, canvas: null };
+
+  function expandModal() {
+    var el = document.getElementById("koya-expand");
+    if (el) return el;
+    el = document.createElement("div");
+    el.id = "koya-expand";
+    el.className = "preview-lightbox";
+    el.hidden = true;
+    el.innerHTML =
+      '<div class="preview-lightbox-panel">' +
+      '<div class="preview-lightbox-bar"><strong data-expand-title></strong>' +
+      '<button class="btn btn--sm btn--ghost" type="button" data-expand-close>Close</button></div>' +
+      '<div class="preview-lightbox-body" data-expand-body></div></div>';
+    document.body.appendChild(el);
+    el.addEventListener("click", function (e) {
+      if (e.target === el || e.target.closest("[data-expand-close]")) closeExpand();
+    });
+    return el;
+  }
+
+  function refreshSwipers(root) {
+    (root || document).querySelectorAll("[data-swiper]").forEach(function (node) {
+      if (node.swiper) node.swiper.update();
+    });
+  }
+
+  function closeExpand() {
+    var modal = document.getElementById("koya-expand");
+    if (!modal || !expandState.canvas || !expandState.placeholder) {
+      if (modal) modal.hidden = true;
+      document.body.classList.remove("is-lightbox");
+      return;
+    }
+    expandState.placeholder.parentNode.insertBefore(expandState.canvas, expandState.placeholder);
+    expandState.placeholder.remove();
+    expandState.placeholder = null;
+    expandState.canvas = null;
+    modal.hidden = true;
+    document.body.classList.remove("is-lightbox");
+    refreshSwipers();
+  }
+
+  function openExpand(spec) {
+    var canvas = spec.querySelector(".spec-canvas");
+    if (!canvas) return;
+    if (expandState.canvas) closeExpand();
+    var modal = expandModal();
+    var title = spec.querySelector(".spec-code");
+    var name = spec.querySelector(".spec-name");
+    modal.querySelector("[data-expand-title]").textContent =
+      (title ? title.textContent.trim() : "") + (name ? " · " + name.textContent.trim() : "");
+    expandState.placeholder = document.createComment("koya-expand");
+    canvas.parentNode.insertBefore(expandState.placeholder, canvas);
+    expandState.canvas = canvas;
+    modal.querySelector("[data-expand-body]").appendChild(canvas);
+    modal.hidden = false;
+    document.body.classList.add("is-lightbox");
+    refreshSwipers(canvas);
+  }
+
+  function escAttr(value) {
+    return String(value || "").replace(/[&<>"']/g, function (ch) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+    });
+  }
+
+  function bindDraft() {
+    if (document.body.getAttribute("data-builder")) return;
+    import("./koya-core.mjs").then(startDraft).catch(function () {});
+  }
+
+  function startDraft(core) {
+    var kind = currentLibrary() === "email" ? "email" : "web";
+    var suggestions = kind === "email"
+      ? ["Welcome", "Promo", "Cart", "Newsletter"]
+      : ["Home", "About", "Pricing", "Contact", "Shop"];
+    var buildHref = kind === "email" ? prefix + "pages/18-email-builder.html" : prefix + "pages/00-builder.html";
+    var draft = core.loadDraft(kind);
+    if (!draft.pinned) draft.open = false;
+
+    function persist() {
+      core.saveDraft(kind, draft);
+    }
+
+    function count() {
+      return core.draftCount(draft);
+    }
+
+    function codeInDraft(code) {
+      var c = String(code || "").toUpperCase();
+      if (c.indexOf("NAV-") === 0) return draft.nav === c;
+      if (c.indexOf("FTR-") === 0) return draft.footer === c;
+      if (c.indexOf("EHD-") === 0) return draft.emailHeader === c;
+      if (c.indexOf("EFT-") === 0) return draft.emailFooter === c;
+      var page = (draft.pages || []).find(function (p) {
+        return p.name.toLowerCase() === String(draft.activePage || "").toLowerCase();
+      });
+      return !!(page && page.codes.indexOf(c) !== -1);
+    }
+
+    function ensurePage(name) {
+      var label = String(name || "").trim() || (kind === "email" ? "Welcome" : "Home");
+      var page = draft.pages.find(function (p) { return p.name.toLowerCase() === label.toLowerCase(); });
+      if (!page) {
+        page = { name: label, codes: [] };
+        draft.pages.push(page);
+      }
+      draft.activePage = page.name;
+      return page;
+    }
+
+    function addCode(code) {
+      var c = String(code || "").toUpperCase();
+      if (!c || c.indexOf("ICO-") === 0) return;
+      if (!/^(NAV|FTR|EHD|EFT|STY)-/.test(c)) ensurePage(draft.activePage);
+      draft.style = activeStyle().code;
+      var result = core.addCodeToBrief(draft, c, draft.activePage);
+      draft = Object.assign(draft, result.parsed);
+      if (result.page) draft.activePage = result.page;
+      draft.open = true;
+      persist();
+      render();
+      if (result.action === "nav") toast("Nav set to " + c);
+      else if (result.action === "footer") toast("Footer set to " + c);
+      else if (result.action === "header") toast("Email header set to " + c);
+      else if (result.action === "email-footer") toast("Email footer set to " + c);
+      else if (result.added) toast("Added " + c + " to " + draft.activePage);
+      else toast(c + " is already on " + draft.activePage);
+    }
+
+    function removeCode(code, pageName) {
+      var result = core.removeCodeFromBrief(draft, code, pageName);
+      draft = Object.assign(draft, result.parsed);
+      persist();
+      render();
+    }
+
+    function mount() {
+      if (document.querySelector("[data-draft-dock]")) return;
+      var fab = document.createElement("button");
+      fab.className = "draft-fab";
+      fab.type = "button";
+      fab.setAttribute("data-draft-fab", "");
+      fab.innerHTML = 'Brief <span class="count" data-draft-count>0</span>';
+      var dock = document.createElement("aside");
+      dock.className = "draft-dock";
+      dock.setAttribute("data-draft-dock", "");
+      dock.hidden = true;
+      dock.innerHTML =
+        '<div class="draft-dock-bar">' +
+        "<strong>Brief</strong>" +
+        '<button class="btn btn--sm btn--ghost" type="button" data-draft-pin>Pin</button>' +
+        '<button class="btn btn--sm btn--ghost" type="button" data-draft-min>Min</button>' +
+        "</div>" +
+        '<div class="draft-dock-body">' +
+        '<p class="tiny">Pin this while you browse. Add a section, remove it, pick another, then preview.</p>' +
+        '<div class="draft-pages" data-draft-pages></div>' +
+        '<div class="draft-add-row">' +
+        '<input class="input" data-draft-page-name placeholder="' + (kind === "email" ? "New email name" : "New page name") + '" />' +
+        '<button class="btn btn--sm btn--ghost" type="button" data-draft-add-page>Add page</button>' +
+        "</div>" +
+        '<div data-draft-chrome></div>' +
+        '<div class="draft-codes" data-draft-codes></div>' +
+        '<a class="btn btn--block" href="' + buildHref + '">Preview & download</a>' +
+        '<button class="btn btn--sm btn--ghost" type="button" data-draft-clear>Clear brief</button>' +
+        "</div>";
+      document.body.appendChild(fab);
+      document.body.appendChild(dock);
+    }
+
+    function render() {
+      mount();
+      var fab = document.querySelector("[data-draft-fab]");
+      var dock = document.querySelector("[data-draft-dock]");
+      var n = count();
+      if (fab) {
+        fab.hidden = !!draft.open;
+        var badge = fab.querySelector("[data-draft-count]");
+        if (badge) badge.textContent = String(n);
+      }
+      document.body.classList.toggle("draft-open", !!draft.open);
+      if (dock) {
+        dock.hidden = !(draft.open);
+        var pin = dock.querySelector("[data-draft-pin]");
+        if (pin) {
+          pin.textContent = draft.pinned ? "Pinned" : "Pin";
+          pin.classList.toggle("is-on", !!draft.pinned);
+        }
+        var pagesEl = dock.querySelector("[data-draft-pages]");
+        if (pagesEl) {
+          var names = suggestions.slice();
+          draft.pages.forEach(function (page) {
+            if (names.every(function (name) { return name.toLowerCase() !== page.name.toLowerCase(); })) {
+              names.push(page.name);
+            }
+          });
+          if (draft.activePage && names.every(function (name) { return name.toLowerCase() !== String(draft.activePage).toLowerCase(); })) {
+            names.unshift(draft.activePage);
+          }
+          pagesEl.innerHTML = names.map(function (name) {
+            var on = String(draft.activePage || "").toLowerCase() === name.toLowerCase();
+            var page = draft.pages.find(function (p) { return p.name.toLowerCase() === name.toLowerCase(); });
+            var extra = page && page.codes.length ? " · " + page.codes.length : "";
+            return '<button class="draft-page' + (on ? " is-on" : "") + '" type="button" data-draft-select="' + escAttr(name) + '">' + escAttr(name) + extra + "</button>";
+          }).join("");
+        }
+        var chromeEl = dock.querySelector("[data-draft-chrome]");
+        if (chromeEl) {
+          var chips = [];
+          if (kind === "web" && draft.nav) chips.push({ code: draft.nav, label: "Nav " + draft.nav });
+          if (kind === "web" && draft.footer) chips.push({ code: draft.footer, label: "Footer " + draft.footer });
+          if (kind === "email" && draft.emailHeader) chips.push({ code: draft.emailHeader, label: "Header " + draft.emailHeader });
+          if (kind === "email" && draft.emailFooter) chips.push({ code: draft.emailFooter, label: "Footer " + draft.emailFooter });
+          chromeEl.innerHTML = chips.length
+            ? chips.map(function (chip) {
+              return '<span class="draft-chip">' + escAttr(chip.label) +
+                '<button type="button" data-draft-remove="' + escAttr(chip.code) + '" aria-label="Remove">×</button></span>';
+            }).join("")
+            : '<p class="tiny">Nav and footer are set when you add those sections.</p>';
+        }
+        var codesEl = dock.querySelector("[data-draft-codes]");
+        if (codesEl) {
+          var page = draft.pages.find(function (p) {
+            return p.name.toLowerCase() === String(draft.activePage || "").toLowerCase();
+          });
+          if (!page || !page.codes.length) {
+            codesEl.innerHTML = '<p class="draft-empty">No sections on ' + escAttr(draft.activePage || (kind === "email" ? "this email" : "this page")) + " yet. Click Add on a catalog card.</p>";
+          } else {
+            codesEl.innerHTML = page.codes.map(function (code) {
+              return '<span class="draft-chip">' + escAttr(code) +
+                '<button type="button" data-draft-remove="' + escAttr(code) + '" data-draft-page="' + escAttr(page.name) + '" aria-label="Remove">×</button></span>';
+            }).join("");
+          }
+        }
+      }
+      document.querySelectorAll("[data-spec-add]").forEach(function (btn) {
+        var code = btn.getAttribute("data-spec-add");
+        var on = codeInDraft(code);
+        btn.textContent = on ? "Added" : "Add";
+        btn.classList.toggle("is-on", on);
+      });
+      var buildLink = document.querySelector("[data-draft-build-link]");
+      if (buildLink) buildLink.textContent = n ? "Build · " + n : "Build";
+    }
+
+    mount();
+    render();
+
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-draft-fab]")) {
+        draft.open = true;
+        persist();
+        render();
+        return;
+      }
+      if (e.target.closest("[data-draft-min]")) {
+        draft.open = false;
+        persist();
+        render();
+        return;
+      }
+      if (e.target.closest("[data-draft-pin]")) {
+        draft.pinned = !draft.pinned;
+        if (draft.pinned) draft.open = true;
+        persist();
+        render();
+        return;
+      }
+      var select = e.target.closest("[data-draft-select]");
+      if (select) {
+        ensurePage(select.getAttribute("data-draft-select"));
+        persist();
+        render();
+        return;
+      }
+      if (e.target.closest("[data-draft-add-page]")) {
+        var input = document.querySelector("[data-draft-page-name]");
+        var name = input && input.value.trim();
+        if (!name) {
+          toast(kind === "email" ? "Name the email first" : "Name the page first");
+          return;
+        }
+        ensurePage(name);
+        if (input) input.value = "";
+        persist();
+        render();
+        return;
+      }
+      var remove = e.target.closest("[data-draft-remove]");
+      if (remove) {
+        removeCode(remove.getAttribute("data-draft-remove"), remove.getAttribute("data-draft-page"));
+        toast("Removed " + remove.getAttribute("data-draft-remove"));
+        return;
+      }
+      if (e.target.closest("[data-draft-clear]")) {
+        var ui = { pinned: draft.pinned, open: true, activePage: kind === "email" ? "Welcome" : "Home" };
+        draft = core.emptyDraft(kind);
+        draft.pinned = ui.pinned;
+        draft.open = ui.open;
+        draft.activePage = ui.activePage;
+        persist();
+        render();
+        toast("Brief cleared");
+        return;
+      }
+      var addBtn = e.target.closest("[data-spec-add]");
+      if (addBtn) {
+        var code = addBtn.getAttribute("data-spec-add");
+        if (codeInDraft(code)) {
+          removeCode(code, draft.activePage);
+          toast("Removed " + code);
+        } else {
+          addCode(code);
+        }
+      }
+    });
+  }
+
   function bindSpecs() {
     document.querySelectorAll(".spec").forEach(function (spec) {
       var code = spec.getAttribute("id") || spec.querySelector(".spec-code").textContent.trim();
@@ -453,6 +772,23 @@
           copyText(code, "Copied " + code);
         });
       });
+      var bar = spec.querySelector(".spec-bar");
+      if (bar && !bar.querySelector("[data-spec-add]") && code.indexOf("ICO-") !== 0) {
+        var add = document.createElement("button");
+        add.className = "spec-link";
+        add.type = "button";
+        add.setAttribute("data-spec-add", code);
+        add.textContent = "Add";
+        bar.appendChild(add);
+      }
+      if (bar && !bar.querySelector("[data-spec-expand]")) {
+        var expand = document.createElement("button");
+        expand.className = "spec-link";
+        expand.type = "button";
+        expand.setAttribute("data-spec-expand", "");
+        expand.textContent = "Expand";
+        bar.appendChild(expand);
+      }
     });
   }
 
@@ -481,68 +817,179 @@
   }
 
   function bindUI() {
-    document.querySelectorAll("[data-tabs]").forEach(function (root) {
-      var tabs = root.querySelectorAll(".tab");
-      var panels = root.querySelectorAll("[data-panel]");
-      tabs.forEach(function (tab, i) {
-        tab.addEventListener("click", function () {
-          tabs.forEach(function (t) { t.classList.remove("is-on"); });
-          panels.forEach(function (p) { p.hidden = true; });
-          tab.classList.add("is-on");
-          if (panels[i]) panels[i].hidden = false;
-        });
-      });
-    });
+    document.addEventListener("click", function (e) {
+      var expandBtn = e.target.closest("[data-spec-expand]");
+      if (expandBtn) {
+        var spec = expandBtn.closest(".spec");
+        if (spec) openExpand(spec);
+        return;
+      }
 
-    document.querySelectorAll(".acc-item button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var item = btn.parentElement;
+      var tab = e.target.closest("[data-tabs] .tab");
+      if (tab) {
+        var tabsRoot = tab.closest("[data-tabs]");
+        var tabs = tabsRoot.querySelectorAll(".tab");
+        var panels = tabsRoot.querySelectorAll("[data-panel]");
+        var i = Array.prototype.indexOf.call(tabs, tab);
+        tabs.forEach(function (t) { t.classList.remove("is-on"); });
+        panels.forEach(function (p) { p.hidden = true; });
+        tab.classList.add("is-on");
+        if (panels[i]) panels[i].hidden = false;
+        return;
+      }
+
+      var accBtn = e.target.closest(".acc-item > button");
+      if (accBtn) {
+        var item = accBtn.parentElement;
         var open = item.classList.contains("open");
         item.parentElement.querySelectorAll(".acc-item").forEach(function (el) { el.classList.remove("open"); });
         if (!open) item.classList.add("open");
-      });
-    });
+        return;
+      }
 
-    document.querySelectorAll("[data-toggle]").forEach(function (root) {
-      root.querySelectorAll("button").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          root.querySelectorAll("button").forEach(function (b) { b.classList.remove("is-on"); });
-          btn.classList.add("is-on");
-          var monthly = btn.getAttribute("data-mode") === "mo";
-          root.parentElement.querySelectorAll("[data-price]").forEach(function (el) {
+      var toggleBtn = e.target.closest("[data-toggle] button");
+      if (toggleBtn) {
+        var toggleRoot = toggleBtn.closest("[data-toggle]");
+        toggleRoot.querySelectorAll("button").forEach(function (b) { b.classList.remove("is-on"); });
+        toggleBtn.classList.add("is-on");
+        var monthly = toggleBtn.getAttribute("data-mode") === "mo";
+        var priceRoot = toggleRoot.parentElement;
+        if (priceRoot) {
+          priceRoot.querySelectorAll("[data-price]").forEach(function (el) {
             el.textContent = monthly ? el.getAttribute("data-mo") : el.getAttribute("data-yr");
           });
+        }
+        return;
+      }
+
+      var dismiss = e.target.closest("[data-dismiss]");
+      if (dismiss) {
+        var banner = dismiss.closest("[data-banner]");
+        if (!banner) {
+          var canvas = dismiss.closest(".spec-canvas");
+          if (canvas) banner = canvas.querySelector("[data-banner]");
+        }
+        if (banner) banner.style.display = "none";
+        return;
+      }
+
+      var navToggle = e.target.closest("[data-nav-toggle]");
+      if (navToggle) {
+        var navRoot = navToggle.closest(".spec-canvas") || navToggle.closest("[data-code]") || navToggle.parentElement;
+        var links = navRoot.querySelector(".nav-links-mobile");
+        if (!links && navRoot.parentElement) links = navRoot.parentElement.querySelector(".nav-links-mobile");
+        if (links) {
+          links.hidden = !links.hidden;
+          navToggle.setAttribute("aria-expanded", links.hidden ? "false" : "true");
+        }
+        return;
+      }
+
+      var npsBtn = e.target.closest(".nps button");
+      if (npsBtn) {
+        npsBtn.type = "button";
+        npsBtn.parentElement.querySelectorAll("button").forEach(function (b) { b.classList.remove("is-on"); });
+        npsBtn.classList.add("is-on");
+        return;
+      }
+
+      var chip = e.target.closest(".chip");
+      if (chip) {
+        var group = chip.parentElement;
+        var exclusive = false;
+        group.querySelectorAll(".chip").forEach(function (c) {
+          if (c.textContent.trim() === "All") exclusive = true;
         });
-      });
-    });
+        if (exclusive) {
+          group.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("is-on"); });
+          chip.classList.add("is-on");
+        } else {
+          chip.classList.toggle("is-on");
+        }
+        return;
+      }
 
-    document.querySelectorAll("[data-dismiss]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var target = btn.closest("[data-banner]") || btn.closest(".spec-canvas").querySelector("[data-banner]");
-        if (target) target.style.display = "none";
-      });
-    });
+      var swatch = e.target.closest(".swatch");
+      if (swatch) {
+        swatch.parentElement.querySelectorAll(".swatch").forEach(function (s) { s.classList.remove("is-on"); });
+        swatch.classList.add("is-on");
+        return;
+      }
 
-    document.querySelectorAll("[data-nav-toggle]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var root = btn.closest(".spec-canvas") || btn.parentElement;
-        var links = root.querySelector(".nav-links-mobile");
-        if (links) links.hidden = !links.hidden;
-      });
-    });
+      var play = e.target.closest(".play-btn");
+      if (play) {
+        play.classList.toggle("is-on");
+        play.setAttribute("aria-pressed", play.classList.contains("is-on") ? "true" : "false");
+        return;
+      }
 
-    document.querySelectorAll(".nps button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        btn.parentElement.querySelectorAll("button").forEach(function (b) { b.classList.remove("is-on"); });
-        btn.classList.add("is-on");
-      });
-    });
+      var switchBtn = e.target.closest("[data-switch]");
+      if (switchBtn) {
+        var turningOn = switchBtn.textContent.trim() === "Off";
+        switchBtn.textContent = turningOn ? "On" : "Off";
+        switchBtn.classList.toggle("btn--ghost", !turningOn);
+        return;
+      }
 
-    document.addEventListener("click", function (e) {
+      var pagerItem = e.target.closest(".pager a, .pager span");
+      if (pagerItem) {
+        e.preventDefault();
+        var label = pagerItem.textContent.trim();
+        if (/^\d+$/.test(label)) {
+          pagerItem.parentElement.querySelectorAll("a, span").forEach(function (el) {
+            if (/^\d+$/.test(el.textContent.trim())) el.classList.remove("on");
+          });
+          pagerItem.classList.add("on");
+        }
+        return;
+      }
+
+      var navTab = e.target.closest("[data-nav-tabs] a");
+      if (navTab) {
+        e.preventDefault();
+        navTab.parentElement.querySelectorAll("a").forEach(function (a) { a.classList.remove("is-on"); });
+        navTab.classList.add("is-on");
+        return;
+      }
+
+      var sideLink = e.target.closest(".side-nav aside a");
+      if (sideLink && !document.body.classList.contains("site")) {
+        e.preventDefault();
+        sideLink.closest("aside").querySelectorAll("a").forEach(function (a) { a.classList.remove("is-on"); });
+        sideLink.classList.add("is-on");
+        return;
+      }
+
+      var megaTrigger = e.target.closest("[data-mega-trigger]");
+      if (megaTrigger) {
+        e.preventDefault();
+        var mega = megaTrigger.closest(".nav-mega");
+        if (mega) mega.classList.toggle("is-open");
+        return;
+      }
+
+      if (!e.target.closest(".nav-mega")) {
+        document.querySelectorAll(".nav-mega.is-open").forEach(function (el) { el.classList.remove("is-open"); });
+      }
+
+      var hashLink = e.target.closest('a[href="#"]');
+      if (hashLink) e.preventDefault();
+
       var cell = e.target.closest(".icon-cell");
-      if (!cell) return;
-      var name = cell.getAttribute("data-icon");
-      copyText('<svg class="ico"><use href="#i-' + name + '"></use></svg>', "Copied " + name);
+      if (cell) {
+        var name = cell.getAttribute("data-icon");
+        copyText('<svg class="ico"><use href="#i-' + name + '"></use></svg>', "Copied " + name);
+      }
+    });
+
+    document.addEventListener("submit", function (e) {
+      if (!e.target.closest(".spec-canvas") && !e.target.closest(".preview-lightbox")) return;
+      e.preventDefault();
+      toast("Demo only — nothing was sent");
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeExpand();
     });
   }
 
@@ -776,6 +1223,7 @@
     renderIconPage();
     bindSpecs();
     bindUI();
+    bindDraft();
     initSwipers();
     animate();
     progress();
