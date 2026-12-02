@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NAV · Navigation · KooyaFratelo Library</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="nav" data-root="pages">
+  <header class="lib-bar" id="lib-bar"></header>
+  <div class="lib-body">
+    <aside class="lib-side" id="lib-side"></aside>
+    <main class="lib-main">
+      <header class="lib-intro" data-animate>
+        <p class="lib-kicker">NAV-01 — NAV-10</p>
+        <h1>Navigation</h1>
+        <p class="lede">Headers, menus, search, and wayfinding. Pair any NAV with a matching FTR footer.</p>
+      </header>
+
+      <article class="spec" id="NAV-01">
+        <header class="spec-bar"><span class="spec-code">NAV-01</span><span class="spec-name">Sticky logo + links + CTA</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <div class="device">
+            <div class="device-bar"><span></span><span></span><span></span></div>
+            <nav class="nav">
+              <a class="logo" href="#"><span class="logo-mark">K</span> Kooya</a>
+              <div class="nav-links">
+                <a href="#">Work</a><a href="#">Studio</a><a href="#">Journal</a><a href="#">Contact</a>
+              </div>
+              <a class="btn btn--sm" href="#">Start a project</a>
+            </nav>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec" id="NAV-02">
+        <header class="spec-bar"><span class="spec-code">NAV-02</span><span class="spec-name">Transparent overlay nav</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <div style="position:relative;min-height:280px">
+            <div class="ph ph--ink" style="position:absolute;inset:0;border-radius:0;min-height:100%"></div>
+            <nav class="nav nav--overlay">
+              <a class="logo" href="#"><span class="logo-mark">K</span> Kooya</a>
+              <div class="nav-links">
+                <a href="#">Collections</a><a href="#">Lookbook</a><a href="#">Stores</a>
+              </div>
+              <a class="btn btn--sm btn--light" href="#">Shop</a>
+            </nav>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec" id="NAV-03">
+        <header class="spec-bar"><span class="spec-code">NAV-03</span><span class="spec-name">Centered logo, split links</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <nav class="nav nav--center">
+            <div class="nav-links"><a href="#">About</a><a href="#">Menu</a></div>
+            <a class="logo" href="#"><span class="logo-mark">K</span> Kooya</a>
+            <div class="nav-links" style="justify-content:flex-start"><a href="#">Reservations</a><a href="#">Contact</a></div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="spec" id="NAV-04">
+        <header class="spec-bar"><span class="spec-code">NAV-04</span><span class="spec-name">Mega menu</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <nav class="nav nav--split">
+            <a class="logo" href="#"><span class="logo-mark">K</span> Kooya</a>
+            <div class="nav-links">
+              <a href="#">Product</a><a href="#" style="text-decoration:underline">Solutions</a><a href="#">Pricing</a><a href="#">Docs</a>
+            </div>
+            <a class="btn btn--sm" href="#">Get started</a>
+          </nav>
+          <div class="mega">
+            <div>
+              <h4>Platform</h4>
+              <a href="#">Design system</a><a href="#">Section library</a><a href="#">Icon set</a><a href="#">Motion kit</a>
+            </div>
+            <div>
+              <h4>Industries</h4>
+              <a href="#">Studios</a><a href="#">Retail</a><a href="#">Hospitality</a><a href="#">SaaS</a>
+            </div>
+            <div>
+              <h4>Resources</h4>
+              <a href="#">Guides</a><a href="#">Templates</a><a href="#">Changelog</a>
+            </div>
+            <div class="card" style="padding:0;overflow:hidden">
+              <div class="ph ph--warm" style="min-height:90px;border-radius:0"></div>
+              <div style="padding:12px"><strong>New: Shop kit</strong><p class="tiny">SHP-01 through SHP-08</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec" id="NAV-05">
+        <header class="spec-bar"><span class="spec-code">NAV-05</span><span class="spec-name">Sidebar / app nav</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <div class="side-nav">
+            <aside>
+              <div class="logo" style="margin-bottom:22px"><span class="logo-mark">K</span> Kooya</div>
+              <a class="is-on" href="#"><svg class="ico"><use href="#i-home"></use></svg> Overview</a>
+              <a href="#"><svg class="ico"><use href="#i-layout"></use></svg> Projects</a>
+              <a href="#"><svg class="ico"><use href="#i-users"></use></svg> People</a>
+              <a href="#"><svg class="ico"><use href="#i-bar-chart"></use></svg> Reports</a>
+              <a href="#"><svg class="ico"><use href="#i-settings"></use></svg> Settings</a>
+            </aside>
+            <div style="padding:28px">
+              <p class="eyebrow">Workspace</p>
+              <h2 class="h2" style="margin:8px 0">Good afternoon, Mira</h2>
+              <p class="muted">Sidebar navigation for dashboards and logged-in product surfaces.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec" id="NAV-06">
+        <header class="spec-bar"><span class="spec-code">NAV-06</span><span class="spec-name">Minimal hamburger</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <nav class="nav">
+            <a class="logo" href="#"><span class="logo-mark">K</span></a>
+            <button class="btn btn--ghost btn--sm" type="button" data-nav-toggle aria-label="Open menu"><svg class="ico"><use href="#i-menu"></use></svg></button>
+          </nav>
+          <div class="nav-links-mobile" hidden>
+            <a href="#">Index</a><a href="#">Selected work</a><a href="#">Information</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec" id="NAV-07">
+        <header class="spec-bar"><span class="spec-code">NAV-07</span><span class="spec-name">Utility bar + main nav</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <div class="util-bar"><span>Free shipping over $120</span><span>EN · USD</span></div>
+          <nav class="nav">
+            <a class="logo" href="#"><span class="logo-mark">K</span> Kooya</a>
+            <div class="nav-links"><a href="#">New</a><a href="#">Apparel</a><a href="#">Home</a><a href="#">Sale</a></div>
+            <div class="row">
+              <button class="btn btn--ghost btn--sm" type="button"><svg class="ico"><use href="#i-search"></use></svg></button>
+              <button class="btn btn--ghost btn--sm" type="button"><svg class="ico"><use href="#i-user"></use></svg></button>
+              <button class="btn btn--ghost btn--sm" type="button"><svg class="ico"><use href="#i-cart"></use></svg> 2</button>
+            </div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="spec" id="NAV-08">
+        <header class="spec-bar"><span class="spec-code">NAV-08</span><span class="spec-name">Underline / tab nav</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <nav class="nav" style="border-bottom:1px solid var(--line)">
+            <a class="logo" href="#"><span class="logo-mark">K</span> Kooya Journal</a>
+            <div class="nav-links">
+              <a href="#" style="border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:-17px;font-weight:600">Editorial</a>
+              <a href="#">Culture</a><a href="#">Design</a><a href="#">Practice</a>
+            </div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="spec" id="NAV-09">
+        <header class="spec-bar"><span class="spec-code">NAV-09</span><span class="spec-name">Search-forward nav</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <nav class="nav search-nav">
+            <a class="logo" href="#"><span class="logo-mark">K</span></a>
+            <div class="search-pill"><svg class="ico"><use href="#i-search"></use></svg><span class="muted">Search sections, docs, people…</span></div>
+            <a class="btn btn--sm btn--ghost" href="#">Sign in</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="spec" id="NAV-10">
+        <header class="spec-bar"><span class="spec-code">NAV-10</span><span class="spec-name">Breadcrumb bar</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <nav class="nav" style="border-bottom:1px solid var(--line)"><a class="logo" href="#"><span class="logo-mark">K</span> Kooya</a></nav>
+          <div class="crumb">
+            <a href="#">Library</a>
+            <svg class="ico"><use href="#i-chevron-right"></use></svg>
+            <a href="#">Navigation</a>
+            <svg class="ico"><use href="#i-chevron-right"></use></svg>
+            <span>NAV-10</span>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+  <script src="../js/icons.js?v=2"></script>
+  <script src="../js/app.js?v=2"></script>
+</body>
+</html>

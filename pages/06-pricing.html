@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PRC · Pricing · KooyaFratelo Library</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="pricing" data-root="pages">
+  <header class="lib-bar" id="lib-bar"></header>
+  <div class="lib-body">
+    <aside class="lib-side" id="lib-side"></aside>
+    <main class="lib-main">
+      <header class="lib-intro" data-animate>
+        <p class="lib-kicker">PRC-01 — PRC-08</p>
+        <h1>Pricing & FAQ</h1>
+        <p class="lede">Tiers, tables, usage, guarantees, and questions. Pair with CTA-03.</p>
+      </header>
+
+      <article class="spec" id="PRC-01">
+        <header class="spec-bar"><span class="spec-code">PRC-01</span><span class="spec-name">Three-tier cards</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <section class="sec container grid-3">
+            <div class="card price" data-animate>
+              <p class="eyebrow">Starter</p>
+              <p class="amt">$29<span>/mo</span></p>
+              <ul>
+                <li><svg class="ico"><use href="#i-check"></use></svg> 1 site</li>
+                <li><svg class="ico"><use href="#i-check"></use></svg> Core sections</li>
+                <li><svg class="ico"><use href="#i-check"></use></svg> Icon library</li>
+              </ul>
+              <a class="btn btn--ghost btn--block" href="#">Choose Starter</a>
+            </div>
+            <div class="card price is-featured" data-animate style="--d:.08s">
+              <p class="eyebrow">Studio</p>
+              <p class="amt">$79<span>/mo</span></p>
+              <ul>
+                <li><svg class="ico"><use href="#i-check"></use></svg> Unlimited sites</li>
+                <li><svg class="ico"><use href="#i-check"></use></svg> Full 128 sections</li>
+                <li><svg class="ico"><use href="#i-check"></use></svg> Client briefing kit</li>
+              </ul>
+              <a class="btn btn--light btn--block" href="#">Choose Studio</a>
+            </div>
+            <div class="card price" data-animate style="--d:.16s">
+              <p class="eyebrow">House</p>
+              <p class="amt">$160<span>/mo</span></p>
+              <ul>
+                <li><svg class="ico"><use href="#i-check"></use></svg> Team seats</li>
+                <li><svg class="ico"><use href="#i-check"></use></svg> Custom tokens</li>
+                <li><svg class="ico"><use href="#i-check"></use></svg> Priority notes</li>
+              </ul>
+              <a class="btn btn--ghost btn--block" href="#">Talk to us</a>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article class="spec" id="PRC-02">
+        <header class="spec-bar"><span class="spec-code">PRC-02</span><span class="spec-name">Monthly / annual toggle</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <section class="sec container center">
+            <h2 class="h2" data-animate>Bill the way you work</h2>
+            <div class="toggle" data-toggle>
+              <button class="is-on" type="button" data-mode="mo">Monthly</button>
+              <button type="button" data-mode="yr">Annual −20%</button>
+            </div>
+            <div class="grid-2">
+              <div class="card price">
+                <p>Studio</p>
+                <p class="amt">$<span data-price data-mo="79" data-yr="63">79</span><span>/mo</span></p>
+              </div>
+              <div class="card price">
+                <p>House</p>
+                <p class="amt">$<span data-price data-mo="160" data-yr="128">160</span><span>/mo</span></p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article class="spec" id="PRC-03">
+        <header class="spec-bar"><span class="spec-code">PRC-03</span><span class="spec-name">Comparison table</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <section class="sec container">
+            <table class="compare">
+              <thead><tr><th>Feature</th><th>Starter</th><th>Studio</th><th>House</th></tr></thead>
+              <tbody>
+                <tr><td>Sections</td><td>40</td><td>128</td><td>128 + custom</td></tr>
+                <tr><td>Sites</td><td>1</td><td>Unlimited</td><td>Unlimited</td></tr>
+                <tr><td>Icons</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Token workshop</td><td>—</td><td>—</td><td>✓</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </article>
+
+      <article class="spec" id="PRC-04">
+        <header class="spec-bar"><span class="spec-code">PRC-04</span><span class="spec-name">Simple two-column</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <section class="sec container grid-2">
+            <div data-animate>
+              <h2 class="h2">Pay for the library, not the seats you don’t use.</h2>
+              <p class="muted" style="margin-top:10px">Two options. Most teams pick Studio and stay there.</p>
+            </div>
+            <div class="stack">
+              <div class="card between"><div><strong>Studio</strong><p class="tiny">Everything numbered</p></div><strong>$79</strong></div>
+              <div class="card between"><div><strong>House</strong><p class="tiny">With token workshop</p></div><strong>$160</strong></div>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article class="spec" id="PRC-05">
+        <header class="spec-bar"><span class="spec-code">PRC-05</span><span class="spec-name">Usage-based</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <section class="sec container">
+            <div class="card" data-animate>
+              <p class="eyebrow">Usage</p>
+              <h2 class="h2">$0.04 per generated page after 200</h2>
+              <p class="muted" style="margin-top:8px">Included volume covers a normal studio month. Burst when a campaign hits.</p>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article class="spec" id="PRC-06">
+        <header class="spec-bar"><span class="spec-code">PRC-06</span><span class="spec-name">FAQ accordion</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <section class="sec container--narrow">
+            <h2 class="h2" style="margin-bottom:18px">Questions</h2>
+            <div class="acc">
+              <div class="acc-item open">
+                <button type="button">Can I use this for client work? <svg class="ico"><use href="#i-chevron-down"></use></svg></button>
+                <div class="panel">Yes. That’s the point. Brief with codes, ship the HTML, recolor tokens per client.</div>
+              </div>
+              <div class="acc-item">
+                <button type="button">Is there a React version? <svg class="ico"><use href="#i-chevron-down"></use></svg></button>
+                <div class="panel">Not in this boiler. The markup is intentionally plain so you can port a section in an afternoon.</div>
+              </div>
+              <div class="acc-item">
+                <button type="button">How do I talk to an LLM about this? <svg class="ico"><use href="#i-chevron-down"></use></svg></button>
+                <div class="panel">List page names and section codes. Example: Home uses NAV-01, HER-03, FEA-01, FTR-01.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article class="spec" id="PRC-07">
+        <header class="spec-bar"><span class="spec-code">PRC-07</span><span class="spec-name">FAQ two-column</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <section class="sec container grid-2">
+            <div><h3 class="h3">Do tokens live in CSS?</h3><p class="muted" style="margin-top:6px">Yes — :root in css/app.css. Change once.</p></div>
+            <div><h3 class="h3">Can I add a section?</h3><p class="muted" style="margin-top:6px">Give it the next code in its family. Register it in js/app.js.</p></div>
+            <div><h3 class="h3">Are icons a font?</h3><p class="muted" style="margin-top:6px">No. SVG sprite, currentColor, click-to-copy on ICO.</p></div>
+            <div><h3 class="h3">Mobile?</h3><p class="muted" style="margin-top:6px">Grids collapse. Library sidebar becomes a drawer.</p></div>
+          </section>
+        </div>
+      </article>
+
+      <article class="spec" id="PRC-08">
+        <header class="spec-bar"><span class="spec-code">PRC-08</span><span class="spec-name">Guarantee band</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <section class="sec container center">
+            <div class="icon-wrap" style="margin:0 auto 12px"><svg class="ico"><use href="#i-shield"></use></svg></div>
+            <h2 class="h2">14-day quiet guarantee</h2>
+            <p class="muted" style="margin-top:8px">If the library doesn’t earn its keep, we’ll refund the month. No call required.</p>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+  <script src="../js/icons.js?v=2"></script>
+  <script src="../js/app.js?v=2"></script>
+</body>
+</html>

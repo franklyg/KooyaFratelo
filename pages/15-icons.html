@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ICO · Icons · KooyaFratelo Library</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="icons" data-root="pages">
+  <header class="lib-bar" id="lib-bar"></header>
+  <div class="lib-body">
+    <aside class="lib-side" id="lib-side"></aside>
+    <main class="lib-main">
+      <header class="lib-intro" data-animate>
+        <p class="lib-kicker">ICO · <span id="icon-count">icons</span></p>
+        <h1>Icon library</h1>
+        <p class="lede">Click any mark to copy an SVG <span class="code">&lt;use&gt;</span> snippet. Icons inherit <span class="code">currentColor</span>. Sprite injects on every page from <span class="code">js/icons.js</span>.</p>
+      </header>
+
+      <article class="spec" id="ICO-01">
+        <header class="spec-bar"><span class="spec-code">ICO-01</span><span class="spec-name">Full sprite · click to copy</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas spec-canvas--pad">
+          <div class="icon-grid" id="icon-grid"></div>
+        </div>
+      </article>
+
+      <article class="spec" id="ICO-02">
+        <header class="spec-bar"><span class="spec-code">ICO-02</span><span class="spec-name">Usage</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas spec-canvas--pad">
+          <pre class="brief" style="margin:0">svg class="ico"
+  use href="#i-arrow-right"
+
+Sizes: .ico  .ico-lg  .ico-xl
+JS helper: koyaIcon('arrow-right')</pre>
+          <div class="row" style="margin-top:18px;font-size:28px;gap:20px">
+            <svg class="ico"><use href="#i-arrow-right"></use></svg>
+            <svg class="ico ico-lg"><use href="#i-heart"></use></svg>
+            <svg class="ico ico-xl"><use href="#i-sparkles"></use></svg>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+  <script src="../js/icons.js?v=2"></script>
+  <script src="../js/app.js?v=2"></script>
+</body>
+</html>

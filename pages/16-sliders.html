@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SLD · Sliders · KooyaFratelo Library</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="sliders" data-root="pages">
+  <header class="lib-bar" id="lib-bar"></header>
+  <div class="lib-body">
+    <aside class="lib-side" id="lib-side"></aside>
+    <main class="lib-main">
+      <header class="lib-intro" data-animate>
+        <p class="lib-kicker">SLD-01 — SLD-10</p>
+        <h1>Sliders</h1>
+        <p class="lede">Real Swiper carousels — fade, peek, thumbs, coverflow, vertical, autoplay. Pair a hero slider with NAV-01 or a card carousel under FEA-01.</p>
+      </header>
+
+      <article class="spec" id="SLD-01">
+        <header class="spec-bar"><span class="spec-code">SLD-01</span><span class="spec-name">Fade hero slider</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <div class="swiper k-swiper k-swiper--hero" data-swiper="hero-fade">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div class="ph ph--ink"></div><div class="scrim"></div>
+                <div class="k-slide-copy"><p class="eyebrow" style="color:#e8dfd2">01 / Residence</p><h2 class="h2">North House</h2><p>Maine coast, cedar, and a room that faces the weather.</p></div>
+              </div>
+              <div class="swiper-slide">
+                <div class="ph ph--warm"></div><div class="scrim"></div>
+                <div class="k-slide-copy"><p class="eyebrow" style="color:#e8dfd2">02 / Hospitality</p><h2 class="h2">Vesper Lobby</h2><p>Stone, linen, and a desk that still feels like furniture.</p></div>
+              </div>
+              <div class="swiper-slide">
+                <div class="ph ph--cool"></div><div class="scrim"></div>
+                <div class="k-slide-copy"><p class="eyebrow" style="color:#e8dfd2">03 / Workplace</p><h2 class="h2">Helio Lab</h2><p>Quiet floors for teams that prefer daylight to dashboards.</p></div>
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <button class="k-nav k-nav--prev swiper-button-prev" type="button" aria-label="Previous"><svg class="ico"><use href="#i-chevron-left"></use></svg></button>
+            <button class="k-nav k-nav--next swiper-button-next" type="button" aria-label="Next"><svg class="ico"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec" id="SLD-02">
+        <header class="spec-bar"><span class="spec-code">SLD-02</span><span class="spec-name">Peek card carousel</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <section class="sec" style="padding:28px 0 8px">
+            <div class="container sec-head" style="margin-bottom:16px"><p class="eyebrow">Selected</p><h2 class="h2">Work that still holds.</h2></div>
+            <div class="swiper k-swiper k-swiper--peek" data-swiper="cards">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide"><article class="card case"><div class="ph ph--ink"></div><div class="pad"><p class="tiny">Residence</p><h3 class="h3">North House</h3></div></article></div>
+                <div class="swiper-slide"><article class="card case"><div class="ph ph--warm"></div><div class="pad"><p class="tiny">Retail</p><h3 class="h3">Atlas Flagship</h3></div></article></div>
+                <div class="swiper-slide"><article class="card case"><div class="ph ph--gold"></div><div class="pad"><p class="tiny">Hospitality</p><h3 class="h3">Vesper Hotel</h3></div></article></div>
+                <div class="swiper-slide"><article class="card case"><div class="ph ph--cool"></div><div class="pad"><p class="tiny">Workplace</p><h3 class="h3">Helio Lab</h3></div></article></div>
+                <div class="swiper-slide"><article class="card case"><div class="ph ph--soft"></div><div class="pad"><p class="tiny">Objects</p><h3 class="h3">Grain Studio</h3></div></article></div>
+              </div>
+              <div class="swiper-pagination"></div>
+              <button class="k-nav k-nav--prev swiper-button-prev" type="button" aria-label="Previous"><svg class="ico"><use href="#i-chevron-left"></use></svg></button>
+              <button class="k-nav k-nav--next swiper-button-next" type="button" aria-label="Next"><svg class="ico"><use href="#i-chevron-right"></use></svg></button>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article class="spec" id="SLD-03">
+        <header class="spec-bar"><span class="spec-code">SLD-03</span><span class="spec-name">Testimonial slider</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <div class="swiper k-swiper k-swiper--quote" data-swiper="quotes">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div class="container--narrow center">
+                  <p class="stars-lg">★★★★★</p>
+                  <q class="h2" style="font-family:var(--display);font-style:italic;display:block;margin:12px 0 18px">“We briefed the site in a paragraph of codes. It looked like us in two days.”</q>
+                  <div class="row" style="justify-content:center"><div class="avatar">AL</div><div class="tiny">Ana Liu · Helio Lab</div></div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="container--narrow center">
+                  <p class="stars-lg">★★★★★</p>
+                  <q class="h2" style="font-family:var(--display);font-style:italic;display:block;margin:12px 0 18px">“Clients can point at SLD-01 and we know exactly which slider they mean.”</q>
+                  <div class="row" style="justify-content:center"><div class="avatar">SK</div><div class="tiny">Sofia Kane · Grain Studio</div></div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="container--narrow center">
+                  <p class="stars-lg">★★★★★</p>
+                  <q class="h2" style="font-family:var(--display);font-style:italic;display:block;margin:12px 0 18px">“Finally a library that includes the motion, not just the still frames.”</q>
+                  <div class="row" style="justify-content:center"><div class="avatar">JR</div><div class="tiny">Jonah Rhee · Orbit</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <button class="k-nav k-nav--prev swiper-button-prev" type="button" aria-label="Previous"><svg class="ico"><use href="#i-chevron-left"></use></svg></button>
+            <button class="k-nav k-nav--next swiper-button-next" type="button" aria-label="Next"><svg class="ico"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec" id="SLD-04">
+        <header class="spec-bar"><span class="spec-code">SLD-04</span><span class="spec-name">Product carousel</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <section style="padding:24px 0 12px">
+            <div class="container between" style="margin-bottom:12px"><h2 class="h3">The linen drop</h2><p class="tiny">Swipe</p></div>
+            <div class="swiper k-swiper k-swiper--products" data-swiper="products">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide"><article class="product"><div class="ph ph--warm"></div><p class="tiny">Apparel</p><h3 class="h3">Linen shirt</h3><p class="price-tag">$148</p></article></div>
+                <div class="swiper-slide"><article class="product"><div class="ph ph--gold"></div><p class="tiny">Home</p><h3 class="h3">Stone bowl</h3><p class="price-tag">$86</p></article></div>
+                <div class="swiper-slide"><article class="product"><div class="ph ph--cool"></div><p class="tiny">Apparel</p><h3 class="h3">Wool overshirt</h3><p class="price-tag">$220</p></article></div>
+                <div class="swiper-slide"><article class="product"><div class="ph ph--ink"></div><p class="tiny">Objects</p><h3 class="h3">Oak tray</h3><p class="price-tag">$64</p></article></div>
+                <div class="swiper-slide"><article class="product"><div class="ph ph--soft"></div><p class="tiny">Home</p><h3 class="h3">Wool throw</h3><p class="price-tag">$172</p></article></div>
+              </div>
+              <button class="k-nav k-nav--prev swiper-button-prev" type="button" aria-label="Previous"><svg class="ico"><use href="#i-chevron-left"></use></svg></button>
+              <button class="k-nav k-nav--next swiper-button-next" type="button" aria-label="Next"><svg class="ico"><use href="#i-chevron-right"></use></svg></button>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article class="spec" id="SLD-05">
+        <header class="spec-bar"><span class="spec-code">SLD-05</span><span class="spec-name">Thumbnail gallery</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas spec-canvas--pad">
+          <div class="swiper k-swiper" data-swiper="thumbs" data-thumbs="#sld-thumbs" style="height:340px">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><div class="ph ph--ink" style="min-height:340px;border-radius:12px"></div></div>
+              <div class="swiper-slide"><div class="ph ph--warm" style="min-height:340px;border-radius:12px"></div></div>
+              <div class="swiper-slide"><div class="ph ph--gold" style="min-height:340px;border-radius:12px"></div></div>
+              <div class="swiper-slide"><div class="ph ph--cool" style="min-height:340px;border-radius:12px"></div></div>
+              <div class="swiper-slide"><div class="ph ph--soft" style="min-height:340px;border-radius:12px"></div></div>
+            </div>
+            <button class="k-nav k-nav--prev swiper-button-prev" type="button" aria-label="Previous"><svg class="ico"><use href="#i-chevron-left"></use></svg></button>
+            <button class="k-nav k-nav--next swiper-button-next" type="button" aria-label="Next"><svg class="ico"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+          <div class="swiper k-thumbs" id="sld-thumbs">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><div class="ph ph--ink"></div></div>
+              <div class="swiper-slide"><div class="ph ph--warm"></div></div>
+              <div class="swiper-slide"><div class="ph ph--gold"></div></div>
+              <div class="swiper-slide"><div class="ph ph--cool"></div></div>
+              <div class="swiper-slide"><div class="ph ph--soft"></div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec" id="SLD-06">
+        <header class="spec-bar"><span class="spec-code">SLD-06</span><span class="spec-name">Coverflow</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <div class="swiper k-swiper k-swiper--cover" data-swiper="coverflow">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><div class="ph ph--ink"></div></div>
+              <div class="swiper-slide"><div class="ph ph--warm"></div></div>
+              <div class="swiper-slide"><div class="ph ph--gold"></div></div>
+              <div class="swiper-slide"><div class="ph ph--cool"></div></div>
+              <div class="swiper-slide"><div class="ph ph--soft"></div></div>
+            </div>
+            <button class="k-nav k-nav--prev swiper-button-prev" type="button" aria-label="Previous"><svg class="ico"><use href="#i-chevron-left"></use></svg></button>
+            <button class="k-nav k-nav--next swiper-button-next" type="button" aria-label="Next"><svg class="ico"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec" id="SLD-07">
+        <header class="spec-bar"><span class="spec-code">SLD-07</span><span class="spec-name">Autoplay lookbook</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <div class="swiper k-swiper k-swiper--hero" data-swiper="auto">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><div class="ph ph--warm"></div><div class="scrim"></div><div class="k-slide-copy"><p class="eyebrow" style="color:#e8dfd2">Lookbook</p><h2 class="h2">Spring linen</h2></div></div>
+              <div class="swiper-slide"><div class="ph ph--gold"></div><div class="scrim"></div><div class="k-slide-copy"><p class="eyebrow" style="color:#e8dfd2">Lookbook</p><h2 class="h2">Stone table</h2></div></div>
+              <div class="swiper-slide"><div class="ph ph--cool"></div><div class="scrim"></div><div class="k-slide-copy"><p class="eyebrow" style="color:#e8dfd2">Lookbook</p><h2 class="h2">Wool hours</h2></div></div>
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec" id="SLD-08">
+        <header class="spec-bar"><span class="spec-code">SLD-08</span><span class="spec-name">Split copy slider</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <div class="swiper k-swiper k-swiper--split" data-swiper="split">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div class="split-slide">
+                  <div class="copy"><p class="eyebrow">01</p><h2 class="h2">Write the brief in codes.</h2><p class="muted">Hand an LLM a list of sliders instead of describing motion in adjectives.</p></div>
+                  <div class="ph ph--ink"></div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="split-slide">
+                  <div class="copy"><p class="eyebrow">02</p><h2 class="h2">Keep the system, swap the brand.</h2><p class="muted">Tokens live in one file. Recolor once, every slide follows.</p></div>
+                  <div class="ph ph--warm"></div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="split-slide">
+                  <div class="copy"><p class="eyebrow">03</p><h2 class="h2">Ship with Swiper already in.</h2><p class="muted">Fade, peek, thumbs, coverflow — numbered and reusable.</p></div>
+                  <div class="ph ph--cool"></div>
+                </div>
+              </div>
+            </div>
+            <div class="between" style="padding:0 12px 8px">
+              <div class="swiper-pagination"></div>
+              <div class="row">
+                <button class="k-nav k-nav--prev swiper-button-prev" type="button" style="position:static;transform:none" aria-label="Previous"><svg class="ico"><use href="#i-chevron-left"></use></svg></button>
+                <button class="k-nav k-nav--next swiper-button-next" type="button" style="position:static;transform:none" aria-label="Next"><svg class="ico"><use href="#i-chevron-right"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec" id="SLD-09">
+        <header class="spec-bar"><span class="spec-code">SLD-09</span><span class="spec-name">Vertical slider</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <div class="swiper k-swiper k-swiper--vert k-swiper--hero" data-swiper="vertical">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><div class="ph ph--ink"></div><div class="scrim"></div><div class="k-slide-copy"><p class="eyebrow" style="color:#e8dfd2">Scroll</p><h2 class="h2">Cedar Bathhouse</h2></div></div>
+              <div class="swiper-slide"><div class="ph ph--warm"></div><div class="scrim"></div><div class="k-slide-copy"><p class="eyebrow" style="color:#e8dfd2">Scroll</p><h2 class="h2">Atlas Flagship</h2></div></div>
+              <div class="swiper-slide"><div class="ph ph--gold"></div><div class="scrim"></div><div class="k-slide-copy"><p class="eyebrow" style="color:#e8dfd2">Scroll</p><h2 class="h2">Vesper Lobby</h2></div></div>
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec" id="SLD-10">
+        <header class="spec-bar"><span class="spec-code">SLD-10</span><span class="spec-name">Progress + fraction</span><button class="spec-copy" type="button">Copy</button></header>
+        <div class="spec-canvas">
+          <div class="swiper k-swiper k-swiper--progress" data-swiper="progress">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><div class="ph ph--cool"></div><div class="scrim"></div><div class="k-slide-copy"><h2 class="h2">A year in stills that move.</h2></div></div>
+              <div class="swiper-slide"><div class="ph ph--ink"></div><div class="scrim"></div><div class="k-slide-copy"><h2 class="h2">Rooms that hold still, then turn.</h2></div></div>
+              <div class="swiper-slide"><div class="ph ph--warm"></div><div class="scrim"></div><div class="k-slide-copy"><h2 class="h2">Objects made to be used hard.</h2></div></div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <button class="k-nav k-nav--prev swiper-button-prev" type="button" aria-label="Previous"><svg class="ico"><use href="#i-chevron-left"></use></svg></button>
+            <button class="k-nav k-nav--next swiper-button-next" type="button" aria-label="Next"><svg class="ico"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+  <script src="../js/icons.js?v=2"></script>
+  <script src="../js/app.js?v=2"></script>
+</body>
+</html>
