@@ -50,9 +50,26 @@ body.site {
 body.site .lib-bar,
 body.site .lib-side,
 body.site .lib-styles { display: none !important; }
-body.site [data-code] { display: block; }
+body.site [data-code] { display: block; width: 100%; }
 body.site .device-bar { display: none; }
-body.site .nav { position: sticky; top: 0; z-index: 40; background: var(--surface); }
+body.site .nav:not(.nav--overlay) { position: sticky; top: 0; z-index: 40; background: var(--surface); }
+body.site .nav--overlay { position: absolute; background: transparent; }
+body.site [data-code]:has(.nav--overlay) {
+  position: relative;
+  height: 0;
+  overflow: visible;
+  z-index: 30;
+}
+body.site [data-code]:has(.nav--overlay) > div {
+  position: absolute !important;
+  left: 0; right: 0; top: 0;
+  min-height: 0 !important;
+  height: auto !important;
+}
+body.site [data-code]:has(.nav--overlay) .ph { display: none !important; }
+body.site [data-code]:has(.nav--overlay) + [data-code]:not(:has(.hero--bleed)):not(:has(.hero--slider)):not(:has(.hero--video)):not(:has(.hero--split)) {
+  padding-top: 88px;
+}
 body.site .nav-mega { position: sticky; top: 0; z-index: 50; overflow: visible; }
 body.site .nav-mega .nav { position: relative; }
 body.site .nav-mega .mega {
@@ -60,9 +77,11 @@ body.site .nav-mega .mega {
   background: var(--surface); box-shadow: var(--shadow);
 }
 body.site [data-code]:has(.nav-mega) { overflow: visible; }
-body.site [data-animate] { opacity: 1 !important; transform: none !important; }
 body.site .nav-links { display: flex !important; flex-wrap: wrap; }
 body.site .nav-links a.is-on { color: var(--ink); font-weight: 650; }
+body.site .nav--overlay .nav-links a.is-on { color: #fff; }
+body.site .ph.has-photo { background-size: cover; background-position: center; }
+body.site [data-code]:has(.footer) { margin-top: auto; }
 body.site .site-shell--sidebar {
   flex: 1 1 auto;
   display: grid;
@@ -86,6 +105,72 @@ body.site .site-shell--sidebar aside a {
 }
 body.site .site-shell--sidebar aside a.is-on { background: #2a2824; color: #fff; }
 body.site .site-main { min-width: 0; }
+.hero--split { align-items: stretch; }
+.hero--split .ph, .hero--edit .ph {
+  align-self: stretch;
+  min-height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+[data-hero-h="compact"] .hero { padding-block: 48px calc(48px + 12px); }
+[data-hero-h="compact"] .hero--bleed,
+[data-hero-h="compact"] .hero--split,
+[data-hero-h="compact"] .hero--edit { min-height: 380px; }
+[data-hero-h="compact"] .hero--video { min-height: 360px; }
+[data-hero-h="compact"] .hero--type { padding-block: 56px 48px; }
+[data-hero-h="compact"] .hero--mesh,
+[data-hero-h="compact"] .hero--search { padding-block: 56px; }
+[data-hero-h="compact"] .hero--product .shot { height: 240px; }
+[data-hero-h="compact"] .hero--slider,
+[data-hero-h="compact"] .hero--slider .swiper,
+[data-hero-h="compact"] .hero--slider.swiper,
+[data-hero-h="compact"] .k-swiper--hero,
+[data-hero-h="compact"] .k-swiper--hero .swiper-slide { min-height: 340px; height: 340px; }
+[data-hero-h="tall"] .hero { padding-block: 112px calc(112px + 12px); }
+[data-hero-h="tall"] .hero--bleed,
+[data-hero-h="tall"] .hero--split,
+[data-hero-h="tall"] .hero--edit { min-height: 760px; }
+[data-hero-h="tall"] .hero--video { min-height: 680px; }
+[data-hero-h="tall"] .hero--type { padding-block: 128px 112px; }
+[data-hero-h="tall"] .hero--mesh { padding-block: 128px; }
+[data-hero-h="tall"] .hero--search { padding-block: 112px; }
+[data-hero-h="tall"] .hero--product .shot { height: 480px; }
+[data-hero-h="tall"] .hero--slider,
+[data-hero-h="tall"] .hero--slider .swiper,
+[data-hero-h="tall"] .hero--slider.swiper,
+[data-hero-h="tall"] .k-swiper--hero,
+[data-hero-h="tall"] .k-swiper--hero .swiper-slide { min-height: 620px; height: 620px; }
+[data-hero-h="full"] .hero--bleed,
+[data-hero-h="full"] .hero--split,
+[data-hero-h="full"] .hero--edit,
+[data-hero-h="full"] .hero--video,
+[data-hero-h="full"] .hero--mesh,
+[data-hero-h="full"] .hero--type,
+[data-hero-h="full"] .hero--search,
+[data-hero-h="full"] .hero--app,
+[data-hero-h="full"] .hero--min,
+[data-hero-h="full"] .hero--product,
+[data-hero-h="full"] .hero--stats { min-height: 100svh; }
+[data-hero-h="full"] .hero--type,
+[data-hero-h="full"] .hero--mesh,
+[data-hero-h="full"] .hero--search,
+[data-hero-h="full"] .hero--app,
+[data-hero-h="full"] .hero--min { justify-content: center; }
+[data-hero-h="full"] .hero--min { display: flex; flex-direction: column; }
+[data-hero-h="full"] .hero--product,
+[data-hero-h="full"] .hero--stats { align-content: center; }
+[data-hero-h="full"] .hero--split .ph,
+[data-hero-h="full"] .hero--edit .ph { min-height: 100%; height: 100%; }
+@media (max-width: 980px) {
+  [data-hero-h="full"] .hero--split { grid-template-rows: auto 1fr; }
+  [data-hero-h="full"] .hero--split .ph,
+  [data-hero-h="full"] .hero--edit .ph { min-height: 42svh; height: auto; }
+}
+[data-hero-h="full"] .hero--slider,
+[data-hero-h="full"] .hero--slider .swiper,
+[data-hero-h="full"] .hero--slider.swiper,
+[data-hero-h="full"] .k-swiper--hero,
+[data-hero-h="full"] .k-swiper--hero .swiper-slide { min-height: 100svh; height: 100svh; }
 `;
 
 export const VERCEL_JSON = `{
@@ -394,7 +479,9 @@ export function emptyDraft(kind) {
     pages: [],
     activePage: email ? "Welcome" : "Home",
     pinned: true,
-    open: false
+    open: false,
+    content: {},
+    heights: {}
   };
 }
 
@@ -425,7 +512,9 @@ export function loadDraft(kind) {
         codes: Array.isArray(page.codes) ? page.codes.map((c) => String(c).toUpperCase()) : []
       }))
       : [];
-    return Object.assign(base, parsed, { pages });
+    const content = parsed.content && typeof parsed.content === "object" ? parsed.content : {};
+    const heights = parsed.heights && typeof parsed.heights === "object" ? parsed.heights : {};
+    return Object.assign(base, parsed, { pages, content, heights });
   } catch (err) {
     return base;
   }
@@ -436,6 +525,8 @@ export function saveDraft(kind, draft) {
   try {
     const next = Object.assign(emptyDraft(kind), draft || {});
     next.pages = Array.isArray(next.pages) ? next.pages : [];
+    next.content = next.content && typeof next.content === "object" ? next.content : {};
+    next.heights = next.heights && typeof next.heights === "object" ? next.heights : {};
     localStorage.setItem(kind === "email" ? DRAFT_KEYS.email : DRAFT_KEYS.web, JSON.stringify(next));
   } catch (err) {}
 }
@@ -571,13 +662,13 @@ export function pageTemplate({ title, styleId, body }) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(title)}</title>
-  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/app.css?v=16" />
   <link rel="stylesheet" href="css/site.css" />
 </head>
 <body class="site">
 ${body}
   <script src="js/icons.js"></script>
-  <script src="js/site.js"></script>
+  <script src="js/site.js?v=3"></script>
 </body>
 </html>
 `;
@@ -645,7 +736,7 @@ export function assembleSite({ pages, nav, footer, style, name, library, wire = 
     path: "README.md",
     contents: `# ${siteName}
 
-Generated from KooyaFratelo Library.
+Generated from Kutello Marketing Solutions (KMS).
 
 \`\`\`
 ${briefLines.join("\n")}

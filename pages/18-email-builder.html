@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Build emails · KooyaFratelo</title>
+  <title>Build emails · KMS</title>
   <link rel="stylesheet" href="../css/app.css" />
 </head>
 <body data-page="email-builder" data-library="email" data-builder="email" data-root="pages">
@@ -111,11 +111,25 @@ Cart: EHR-08, EPR-04, ECT-01</pre>
         <div class="preview-stage-bar">
           <div class="preview-tabs" data-preview-tabs></div>
           <div class="row wrap">
+            <button class="btn btn--sm btn--ghost" type="button" data-edits-open hidden>Edit sections</button>
             <button class="btn btn--sm btn--ghost" type="button" data-refresh-preview>Refresh</button>
             <button class="btn btn--sm" type="button" data-preview-full>Fullscreen</button>
           </div>
         </div>
         <iframe class="preview-frame preview-frame--email" data-preview-frame title="Email preview" sandbox="allow-same-origin"></iframe>
+        <div class="edits-drawer" data-edits-drawer hidden>
+          <button class="edits-drawer-back" type="button" data-edits-close aria-label="Close section editor"></button>
+          <aside class="edits-drawer-panel">
+            <header class="edits-drawer-head">
+              <div>
+                <h2 class="h3">Edit sections</h2>
+                <p class="tiny" data-edits-page>Swap or reorder sections for this email.</p>
+              </div>
+              <button class="btn btn--sm btn--ghost" type="button" data-edits-close>Close</button>
+            </header>
+            <div class="preview-edits" data-preview-edits></div>
+          </aside>
+        </div>
       </div>
 
       <div class="row wrap" style="margin-top:22px">
@@ -125,7 +139,7 @@ Cart: EHR-08, EPR-04, ECT-01</pre>
     </main>
   </div>
   <script src="../js/icons.js?v=2"></script>
-  <script src="../js/app.js?v=10"></script>
-  <script type="module" src="../js/builder.mjs?v=13"></script>
+  <script src="../js/app.js?v=12"></script>
+  <script type="module" src="../js/builder.mjs?v=25"></script>
 </body>
 </html>

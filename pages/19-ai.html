@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI brief · KMS</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="ai" data-library="web" data-root="pages">
+  <header class="lib-bar" id="lib-bar"></header>
+  <div class="lib-body">
+    <aside class="lib-side" id="lib-side"></aside>
+    <main class="lib-main">
+      <header class="lib-intro" data-animate>
+        <p class="lib-kicker">Web · client mocks</p>
+        <h1>AI brief from a client URL.</h1>
+        <p class="lede">Put the client name and URL into a prompt. The model opens their site and the live KMS library, then returns a JSON brief of Kutello sections filled with their copy and images.</p>
+      </header>
+
+      <div class="brief-guide" data-animate>
+        <h2 class="h3">How it works</h2>
+        <ol>
+          <li><strong>Fill in</strong> the client name and live URL. The prompt also points at <code>https://kooyafratelo.vercel.app/</code> so the AI can see KMS sections.</li>
+          <li><strong>Copy the prompt</strong> into ChatGPT, Claude, or Cursor. Ask it to open both links and return the JSON.</li>
+          <li><strong>Paste the JSON</strong> here. Preview and download a zip for the client. Layouts stay KMS.</li>
+        </ol>
+      </div>
+
+      <div class="ai-box" data-animate>
+        <h2 class="h3">1. Client</h2>
+        <div class="grid-2" style="margin-top:14px;align-items:end">
+          <label class="field">
+            <span>Site name</span>
+            <input class="input" data-ai-name placeholder="Acme" />
+          </label>
+          <label class="field">
+            <span>Client URL</span>
+            <input class="input" data-ai-url placeholder="https://www.example.com" />
+          </label>
+        </div>
+      </div>
+
+      <div class="ai-box" data-animate>
+        <div class="brief-head" style="margin-bottom:10px">
+          <h2 class="h3">2. Prompt</h2>
+          <button class="btn btn--sm" type="button" data-ai-copy-prompt>Copy prompt</button>
+        </div>
+        <p class="tiny">Includes the client URL, the client name, and the KMS library at <code>https://kooyafratelo.vercel.app/</code>.</p>
+        <textarea class="textarea ai-prompt" data-ai-prompt rows="18" spellcheck="false"></textarea>
+      </div>
+
+      <div class="ai-box" data-animate>
+        <h2 class="h3">3. Paste what the AI returns</h2>
+        <p class="tiny">Paste the JSON brief. Then open Build a site.</p>
+        <textarea class="textarea" data-ai-json rows="14" spellcheck="false" placeholder='{"name":"Acme","style":"STY-03","nav":"NAV-01","footer":"FTR-01","pages":[...]}'></textarea>
+        <div class="row wrap" style="margin-top:14px">
+          <button class="btn" type="button" data-ai-apply>Apply &amp; open builder</button>
+        </div>
+        <p class="tiny" data-ai-apply-status></p>
+      </div>
+    </main>
+  </div>
+  <script src="../js/icons.js?v=2"></script>
+  <script src="../js/app.js?v=12"></script>
+  <script type="module" src="../js/ai-page.mjs?v=4"></script>
+</body>
+</html>

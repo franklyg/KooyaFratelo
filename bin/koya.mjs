@@ -24,7 +24,7 @@ const PAGES_DIR = path.join(ROOT, "pages");
 
 function help() {
   console.log(`
-KooyaFratelo builder
+Kutello Marketing Solutions (KMS) builder
 
 Two libraries: Web (NAV, HER, …) and Email (EHD, EHR, EML, …).
 Non-tech: Web → Build a site. Email → Build emails.
@@ -263,7 +263,7 @@ function buildKit(args, already) {
   const out = ensureOutDir(args.out);
   writeFiles(out, files);
   if (siteResult) writeSiteAssets(path.join(out, "site"));
-  console.log(`Built kit ${parsed.name || "Kooya"}`);
+  console.log(`Built kit ${parsed.name || "KMS"}`);
   console.log(`  Output  ${out}`);
   if (siteResult) siteResult.pages.forEach((p) => console.log(`  site/${p.file.padEnd(14)} ${p.codes.join(", ")}`));
   if (emailResult) {

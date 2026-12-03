@@ -1,4 +1,4 @@
-/* Kooya icon sprite — 96 line icons, 24×24, currentColor */
+/* KMS icon sprite — 96 line icons, 24×24, currentColor */
 window.KOYA_ICONS = {
   "arrow-right": '<path d="M5 12h14M13 6l6 6-6 6"/>',
   "arrow-left": '<path d="M19 12H5M11 6l-6 6 6 6"/>',

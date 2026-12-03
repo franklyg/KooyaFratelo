@@ -1,4 +1,4 @@
-# KooyaFratelo Library
+# Kutello Marketing Solutions (KMS)
 
 Two catalogs, same idea: numbered sections you brief with codes.
 
@@ -24,6 +24,7 @@ python3 -m http.server 4173
 Then open **[http://127.0.0.1:4173](http://127.0.0.1:4173)**.
 
 - Site builder: [http://127.0.0.1:4173/pages/00-builder.html](http://127.0.0.1:4173/pages/00-builder.html)
+- AI brief: [http://127.0.0.1:4173/pages/19-ai.html](http://127.0.0.1:4173/pages/19-ai.html)
 - Email builder: [http://127.0.0.1:4173/pages/18-email-builder.html](http://127.0.0.1:4173/pages/18-email-builder.html)
 
 ## Web
@@ -58,6 +59,8 @@ Each builder is exclusive:
 - **Email** → Build emails (`pages/18-email-builder.html`) — email sections only, pick **Klaviyo** or **Mailchimp**
 
 Paste or upload a brief, preview the assembled pages or emails, then download the zip.
+
+**AI brief** (`pages/19-ai.html`): enter the client name and URL. The prompt points the model at their site and the live KMS library (`https://kooyafratelo.vercel.app/`). Paste the JSON it returns, then download a KMS-section mock. Layouts stay KMS; their words and photos fill the slots.
 
 ## Build from the terminal
 

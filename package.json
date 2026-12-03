@@ -1,12 +1,14 @@
 {
-  "name": "kooyafratelo",
+  "name": "kutello-marketing-solutions",
   "private": true,
-  "description": "KooyaFratelo Library — numbered website sections and a CLI to assemble client sites",
+  "description": "Kutello Marketing Solutions (KMS) — numbered website sections and a CLI to assemble client sites",
   "bin": {
+    "kms": "./bin/koya.mjs",
     "koya": "./bin/koya.mjs"
   },
   "scripts": {
     "start": "python3 -m http.server 4173",
+    "kms": "node bin/koya.mjs",
     "koya": "node bin/koya.mjs",
     "list": "node bin/koya.mjs list"
   }

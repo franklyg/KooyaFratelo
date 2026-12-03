@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Build a site · KooyaFratelo</title>
-  <link rel="stylesheet" href="../css/app.css" />
+  <title>Build a site · KMS</title>
+  <link rel="stylesheet" href="../css/app.css?v=16" />
 </head>
 <body data-page="builder" data-library="web" data-builder="site" data-root="pages">
   <header class="lib-bar" id="lib-bar"></header>
@@ -14,7 +14,7 @@
       <header class="lib-intro" data-animate>
         <p class="lib-kicker">Web · sites only</p>
         <h1>Combine sections. Preview. Download a site.</h1>
-        <p class="lede">This page builds websites. Nav and footer are global. Pages in the brief only list the middle sections.</p>
+        <p class="lede">This page builds websites. Write a brief, preview, then download. Nav and footer are global.</p>
       </header>
 
       <div class="brief-guide" data-animate>
@@ -25,7 +25,7 @@
         <ol>
           <li><strong>Globals</strong> — name, style, nav, and footer live in the dropdowns. Not in the brief.</li>
           <li><strong>Pages only</strong> — one line each: <code>Home: HER-03, FEA-01, SOC-03, CTA-01</code></li>
-          <li>Preview the site, then download the zip.</li>
+          <li>Preview the site. Use <strong>Edit sections</strong> to swap, reorder, or set hero height — copy and images stay. Then download the zip.</li>
         </ol>
         <pre class="brief">Home: HER-03, FEA-01, SOC-03, CTA-01
 About: CON-01, TEM-02
@@ -56,7 +56,7 @@ Contact: FRM-01</pre>
           </label>
           <label class="field">
             <span>Style</span>
-            <select class="select" data-style>
+            <select class="select" data-site-style>
               <option value="STY-01">STY-01 Default</option>
               <option value="STY-02">STY-02 Minimalist</option>
               <option value="STY-03" selected>STY-03 Rounded</option>
@@ -106,21 +106,35 @@ Contact: FRM-01</pre>
         <div class="preview-stage-bar">
           <div class="preview-tabs" data-preview-tabs></div>
           <div class="row wrap">
+            <button class="btn btn--sm btn--ghost" type="button" data-edits-open hidden>Edit sections</button>
             <button class="btn btn--sm btn--ghost" type="button" data-refresh-preview>Refresh</button>
             <button class="btn btn--sm" type="button" data-preview-full>Fullscreen</button>
           </div>
         </div>
         <iframe class="preview-frame" data-preview-frame title="Site preview" sandbox="allow-same-origin allow-scripts"></iframe>
+        <div class="edits-drawer" data-edits-drawer hidden>
+          <button class="edits-drawer-back" type="button" data-edits-close aria-label="Close section editor"></button>
+          <aside class="edits-drawer-panel">
+            <header class="edits-drawer-head">
+              <div>
+                <h2 class="h3">Edit sections</h2>
+                <p class="tiny" data-edits-page>Swap, reorder, or set hero height.</p>
+              </div>
+              <button class="btn btn--sm btn--ghost" type="button" data-edits-close>Close</button>
+            </header>
+            <div class="preview-edits" data-preview-edits></div>
+          </aside>
+        </div>
       </div>
 
       <div class="row wrap" style="margin-top:22px">
         <button class="btn" type="button" data-download>Download site zip</button>
       </div>
-      <p class="tiny" style="margin-top:12px">CLI: <code>node bin/koya.mjs build --brief examples/site-brief.txt --out ../acme-site</code></p>
+      <p class="tiny" style="margin-top:12px">CLI: <code>node bin/koya.mjs build --brief examples/site-brief.txt --out ../my-site</code></p>
     </main>
   </div>
   <script src="../js/icons.js?v=2"></script>
-  <script src="../js/app.js?v=10"></script>
-  <script type="module" src="../js/builder.mjs?v=13"></script>
+  <script src="../js/app.js?v=12"></script>
+  <script type="module" src="../js/builder.mjs?v=25"></script>
 </body>
 </html>

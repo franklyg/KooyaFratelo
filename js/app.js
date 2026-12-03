@@ -24,7 +24,10 @@
   }
 
   function applyStyle(id, persist) {
-    var style = STYLES.find(function (s) { return s.id === id; }) || STYLES[0];
+    var q = String(id || "").toLowerCase();
+    var style = STYLES.find(function (s) {
+      return s.id === q || s.code.toLowerCase() === q || s.name.toLowerCase() === q;
+    }) || STYLES[0];
     document.documentElement.setAttribute("data-style", style.id);
     if (persist !== false) {
       try { localStorage.setItem("koya-style", style.id); } catch (e) {}
@@ -32,6 +35,9 @@
     document.querySelectorAll("[data-set-style]").forEach(function (btn) {
       btn.classList.toggle("is-on", btn.getAttribute("data-set-style") === style.id);
     });
+    try {
+      document.dispatchEvent(new CustomEvent("kms-style", { detail: { id: style.id, code: style.code } }));
+    } catch (e) {}
   }
 
   applyStyle(styleFromQueryOrStore(), false);
@@ -39,6 +45,7 @@
   const PAGES = [
     { id: "index", file: "index.html", label: "Catalog", prefix: "ALL", group: "Library", library: "web" },
     { id: "builder", file: "pages/00-builder.html", label: "Build a site", prefix: "ZIP", group: "Library", library: "web" },
+    { id: "ai", file: "pages/19-ai.html", label: "AI brief", prefix: "AI", group: "Library", library: "web" },
     { id: "nav", file: "pages/01-navigation.html", label: "Navigation", prefix: "NAV", count: 10, group: "Structure", library: "web" },
     { id: "heroes", file: "pages/02-heroes.html", label: "Heroes", prefix: "HER", count: 12, group: "Structure", library: "web" },
     { id: "features", file: "pages/03-features.html", label: "Features", prefix: "FEA", count: 10, group: "Content", library: "web" },
@@ -265,7 +272,8 @@
     return { code: row[0], name: row[1], page: row[2] };
   });
 
-  window.KOYA = { PAGES: PAGES, SECTIONS: SECTIONS, STYLES: STYLES };
+  window.KOYA = { PAGES: PAGES, SECTIONS: SECTIONS, STYLES: STYLES, toast: toast };
+  window.KMS = window.KOYA;
 
   const inPages = document.body.getAttribute("data-root") === "pages";
   const prefix = inPages ? "../" : "";
@@ -340,7 +348,7 @@
       '<div class="lib-bar-row">' +
       '<div class="lib-brand"><button class="btn btn--sm btn--ghost menu-btn" data-menu aria-label="Menu">' +
       koyaIcon("menu") + "</button>" +
-      '<a href="' + home + '" class="row"><span class="lib-mark">K</span><span>KooyaFratelo</span></a></div>' +
+      '<a href="' + home + '" class="row"><span class="lib-mark">K</span><span>KMS</span></a></div>' +
       '<nav class="lib-mode" aria-label="Library">' +
       '<a class="' + (lib === "web" ? "is-on" : "") + '" href="' + prefix + 'index.html">Web</a>' +
       '<a class="' + (lib === "email" ? "is-on" : "") + '" href="' + prefix + 'email.html">Email</a>' +
@@ -793,16 +801,23 @@
   }
 
   function animate() {
-    var nodes = document.querySelectorAll("[data-animate]");
+    var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-animate]"));
     if (!nodes.length) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      nodes.forEach(function (n) { n.classList.add("is-in"); });
+      return;
+    }
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach(function (n) { n.classList.add("is-in"); });
+      return;
+    }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
     nodes.forEach(function (n) { io.observe(n); });
   }
 
@@ -1035,14 +1050,14 @@
     var brief = document.getElementById("sample-brief");
     if (brief) {
       brief.textContent = currentLibrary() === "email"
-        ? "Build 3 emails using the KooyaFratelo Email library.\n" +
+        ? "Build 3 emails using the Kutello Marketing Solutions email library.\n" +
           "Header: EHD-01\n" +
           "Footer: EFT-01\n" +
           "Welcome: EHR-01, ECN-01, ECT-01\n" +
           "Promo: EHR-03, EPR-02, ECT-02\n" +
           "Cart: EHR-08, EPR-04, ECT-01\n" +
           "Or use an assembled template: Welcome: EML-01"
-        : "Build 4 pages for a wellness studio using the KooyaFratelo Web library.\n" +
+        : "Build 4 pages for a wellness studio using the Kutello Marketing Solutions web library.\n" +
           "Style: STY-03 Rounded\n" +
           "Nav: NAV-01\n" +
           "Footer: FTR-01\n" +
