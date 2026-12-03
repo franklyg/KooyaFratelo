@@ -412,6 +412,7 @@ function closeDiv(html, innerStart) {
 }
 
 function setPhImage(openTag, url) {
+  const href = esc(url);
   let tag = openTag;
   if (/\bclass="/i.test(tag)) {
     tag = tag.replace(/\bclass="([^"]*)"/i, (m, cls) => (
@@ -420,13 +421,17 @@ function setPhImage(openTag, url) {
   } else {
     tag = tag.replace("<div", '<div class="has-photo"');
   }
+  tag = tag.replace(/min-height:\s*[^;]+;?/gi, "");
   const bg = "background-image:url('" + String(url).replace(/'/g, "%27") + "')";
   if (/\bstyle="/i.test(tag)) {
-    tag = tag.replace(/\bstyle="([^"]*)"/i, (m, style) => `style="${style};${bg}"`);
+    tag = tag.replace(/\bstyle="([^"]*)"/i, (m, style) => {
+      const cleaned = String(style || "").replace(/;+$/, "").trim();
+      return `style="${cleaned}${cleaned ? ";" : ""}${bg}"`;
+    });
   } else {
     tag = tag.replace(/>$/, ` style="${bg}">`);
   }
-  return tag;
+  return tag + `<img class="ph-photo" alt="" src="${href}" />`;
 }
 
 function isCopyTag(tag, attrs) {
@@ -458,6 +463,7 @@ function applyToSection(html, pack) {
     return setPhImage(full, images[i++]);
   });
   out = out.replace(/<img\b([^>]*)>/gi, (full, attrs) => {
+    if (/\bph-photo\b/.test(attrs || "")) return full;
     if (i >= images.length) return full;
     const url = images[i++];
     if (/\bsrc=/i.test(attrs)) {

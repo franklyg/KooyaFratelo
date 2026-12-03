@@ -80,7 +80,8 @@ body.site [data-code]:has(.nav-mega) { overflow: visible; }
 body.site .nav-links { display: flex !important; flex-wrap: wrap; }
 body.site .nav-links a.is-on { color: var(--ink); font-weight: 650; }
 body.site .nav--overlay .nav-links a.is-on { color: #fff; }
-body.site .ph.has-photo { background-size: cover; background-position: center; }
+body.site .hero .ph.has-photo,
+body.site .k-swiper--hero .ph.has-photo { background-size: cover; background-position: center; }
 body.site [data-code]:has(.footer) { margin-top: auto; }
 body.site .site-shell--sidebar {
   flex: 1 1 auto;
@@ -662,7 +663,7 @@ export function pageTemplate({ title, styleId, body }) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(title)}</title>
-  <link rel="stylesheet" href="css/app.css?v=16" />
+  <link rel="stylesheet" href="css/app.css?v=18" />
   <link rel="stylesheet" href="css/site.css" />
 </head>
 <body class="site">
